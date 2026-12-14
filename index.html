@@ -15,9 +15,19 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;isolation:isolate}
-body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
-body::before{background:#08070c url(img/bg-kene-cloth.svg) 0 0/300px 300px repeat;opacity:.62}
-body::after{background:radial-gradient(ellipse at 50% 45%,rgba(10,9,13,.62),rgba(10,9,13,.38) 75%),linear-gradient(90deg,rgba(10,9,13,.15),rgba(10,9,13,.55) 22%,rgba(10,9,13,.55) 78%,rgba(10,9,13,.15))}
+body{background:#0a090d}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#0a090d}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(circle,rgba(255,91,58,.55),rgba(255,91,58,0) 65%);left:-16vmax;top:-18vmax;animation:au1 46s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,rgba(128,72,230,.6),rgba(128,72,230,0) 65%);right:-20vmax;top:5vmax;animation:au2 58s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:radial-gradient(circle,rgba(242,193,78,.32),rgba(242,193,78,0) 65%);left:22vmax;bottom:-30vmax;animation:au3 52s ease-in-out infinite alternate}
+.aurora i:nth-child(4){background:radial-gradient(circle,rgba(40,150,170,.32),rgba(40,150,170,0) 65%);left:-24vmax;bottom:-26vmax;animation:au4 64s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(28vw,22vh) scale(1.25)}}
+@keyframes au2{to{transform:translate(-30vw,30vh) scale(.85)}}
+@keyframes au3{to{transform:translate(26vw,-34vh) scale(1.2)}}
+@keyframes au4{to{transform:translate(36vw,-18vh) scale(1.1)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
@@ -192,8 +202,14 @@ footer .lab img{height:40px;width:auto;opacity:.8}
 .note{color:var(--mute);font-size:13px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bpm i{animation:none}}
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c0b0f">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <nav id="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="Hypnoise, home"><img src="img/letters.png" alt="Hypnoise"></a>
