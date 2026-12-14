@@ -44,11 +44,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 @media(max-width:940px){nav ul,nav .acct{display:none}.menu{display:block}nav.open ul{display:grid;position:absolute;top:100%;left:var(--gut);right:var(--gut);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px}nav.open ul a{display:block;padding:12px 14px}}
 
 /* hero */
-header{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;isolation:isolate;overflow:hidden}
+header{position:relative;min-height:max(min(100svh,980px),620px);display:grid;grid-template-rows:minmax(0,1fr) auto;isolation:isolate;overflow:hidden}
 header .ph{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 42%,rgba(12,11,15,.15),rgba(12,11,15,.7) 62%,var(--bg) 100%),linear-gradient(180deg,rgba(12,11,15,.55),rgba(12,11,15,.1) 35%,var(--bg) 96%)}
 #fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.mark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(34vh,46vw,330px);opacity:.95;pointer-events:none}
+.mark{align-self:center;justify-self:center;width:min(30vh,42vw,300px);max-height:100%;object-fit:contain;margin:90px 0 24px;opacity:.95;pointer-events:none}
 .hero-in{padding:0 var(--gut) clamp(36px,6vw,72px);width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero-in h1{font-size:0}
 .hero-in h1 img{width:min(560px,100%);height:auto}
@@ -59,7 +59,7 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .bpm{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:14px}
 .bpm i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:beat .4138s infinite}
 @keyframes beat{0%{transform:scale(1.6);opacity:1}60%,100%{transform:scale(1);opacity:.5}}
-@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.next{justify-self:start}.mark{top:36%}}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.next{justify-self:start}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -364,14 +364,15 @@ menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-e
 document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')});
 
 // hero: sacred-geometry ring field pulsing at 145 BPM
-const cv=$('#fx'),cx=cv.getContext('2d');
+const cv=$('#fx'),cx=cv.getContext('2d'),mark=$('.mark');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const beat=60/145;
 let W=0,H=0,dpr=1;
 const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const draw=t=>{
-  const s=t/1000,ph=(s%beat)/beat,X=W/2,Y=H*.44,R=Math.min(W,H)*.2;
+  const mb=mark.getBoundingClientRect(),hb=cv.getBoundingClientRect();
+  const s=t/1000,ph=(s%beat)/beat,X=mb.left-hb.left+mb.width/2,Y=mb.top-hb.top+mb.height/2,R=Math.max(mb.width*.62,60);
   cx.clearRect(0,0,W,H);
   cx.lineWidth=1;
   for(let k=0;k<6;k++){
