@@ -108,7 +108,8 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .stages .count{display:flex;gap:36px;margin:24px 0 22px}
 .stages .count b{display:block;font-family:var(--h);font-weight:500;font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--gold)}
 .stages .count span{color:var(--mute);font-size:15px}
-.fest{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fest{list-style:none;margin:0;padding:0 6px 0 0;border-top:1px solid var(--line);max-height:560px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.fest .fh{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding:18px 4px 8px;border-bottom:1px solid var(--line)}
 .fest button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 4px;min-height:44px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
 .fest button:hover,.fest button.on{background:rgba(255,91,58,.08);padding-left:12px}
 .fest button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
@@ -273,6 +274,7 @@ footer .lab img{height:40px;width:auto;opacity:.8}
     <div class="row" style="margin-top:18px">
       <a class="btn hot" href="https://hypnoise.bandcamp.com/music">All music on Bandcamp ↗</a>
       <a class="btn" href="https://www.beatport.com/artist/hypnoise/184246">Beatport ↗</a>
+      <a class="btn" href="https://open.spotify.com/artist/0q4dv8TKspFmOvFfsmnrTO">Spotify ↗</a>
       <a class="btn" href="https://soundcloud.com/hypnoisesound">SoundCloud ↗</a>
     </div>
   </div>
@@ -338,6 +340,7 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <a href="https://www.instagram.com/hypnoiseofficial">Instagram</a>
       <a href="https://www.facebook.com/hypnoisesound">Facebook</a>
       <a href="https://soundcloud.com/hypnoisesound">SoundCloud</a>
+      <a href="https://open.spotify.com/artist/0q4dv8TKspFmOvFfsmnrTO">Spotify</a>
       <a href="https://hypnoise.bandcamp.com">Bandcamp</a>
       <a href="https://www.youtube.com/c/hypnoisepsytrance">YouTube</a>
       <a href="https://www.beatport.com/artist/hypnoise/184246">Beatport</a>
@@ -397,7 +400,7 @@ const card=(x,kind)=>`<a class="rc" href="${bc}/${kind}/${x[0]}"><img src="img/c
 $('#albums').innerHTML=albums.map(x=>card(x,'album')).join('');
 $('#track').innerHTML=bpr.map(x=>`<a class="rc" href="https://www.beatport.com/release/${x[0]}/${x[1]}"><img src="img/cov/bp-${x[0]}.jpg" alt="Cover of ${x[2]}" loading="lazy"><div><h3>${x[2]}</h3><p>${x[3]}</p></div></a>`).join('')+latest.map(x=>card(x,'track')).join('');
 $('#comps').innerHTML='<b>Also on compilations:</b> '+comps.join(' · ');
-const social=[["SoundCloud","https://soundcloud.com/hypnoisesound"],["Bandcamp","https://hypnoise.bandcamp.com"],["Beatport","https://www.beatport.com/artist/hypnoise/184246"],["Instagram","https://www.instagram.com/hypnoiseofficial"],["Facebook","https://www.facebook.com/hypnoisesound"],["YouTube","https://www.youtube.com/c/hypnoisepsytrance"]];
+const social=[["SoundCloud","https://soundcloud.com/hypnoisesound"],["Spotify","https://open.spotify.com/artist/0q4dv8TKspFmOvFfsmnrTO"],["Bandcamp","https://hypnoise.bandcamp.com"],["Beatport","https://www.beatport.com/artist/hypnoise/184246"],["Instagram","https://www.instagram.com/hypnoiseofficial"],["Facebook","https://www.facebook.com/hypnoisesound"],["YouTube","https://www.youtube.com/c/hypnoisepsytrance"]];
 $('#listen').innerHTML=social.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('');
 const geo=(c,seed,n)=>{
   const [r,g,b]=c, k=`rgb(${r},${g},${b})`; let s=`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#100e14"/>`;
@@ -412,17 +415,32 @@ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#track').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
 const fest=[
-  {n:"Boom Festival",c:"Portugal",k:"Europe",p:[-7.24,39.92],img:"h6"},
-  {n:"Ozora Festival",c:"Hungary",k:"Europe",p:[18.38,46.77],w:"Delysid",d:"Main stage, live with Amplify in 2026."},
-  {n:"Freqs of Nature",c:"Germany",k:"Europe",p:[11.25,53.14]},
-  {n:"Shankra",c:"Switzerland",k:"Europe",p:[9.19,46.31],img:"h5"},
-  {n:"Origin",c:"South Africa",k:"Africa",p:[19.1,-33.6],img:"h4"},
-  {n:"Rezonance",c:"South Africa",k:"Africa",p:[18.6,-34.1]},
-  {n:"The Experience",c:"Thailand",k:"Asia",p:[100.9,13.0]},
-  {n:"Sunburn",c:"India",k:"Asia",p:[73.75,15.55]},
-  {n:"Ritual",c:"Mexico",k:"America",p:[-99.1,19.4]}
+  {n:"Ozora Festival",c:"Hungary",k:"Europe",p:[18.42,46.77],y:"2026",w:"Delysid",d:"Main Stage, live with Amplify on Tuesday morning."},
+  {n:"Boom Festival",c:"Portugal",k:"Europe",p:[-7.22,39.93],y:"2014 · 2018",img:"h6",d:"Live sets in 2014 and 2018."},
+  {n:"Freqs of Nature",c:"Germany",k:"Europe",p:[13.05,52.0],y:"2012 · 2014 · 2015 · 2016",d:"Four editions at the old airfield near Berlin."},
+  {n:"Shankra",c:"Switzerland",k:"Europe",p:[9.19,46.31],y:"2018 · 2019 · 2023",img:"h5"},
+  {n:"Own Spirit",c:"Spain",k:"Europe",p:[1.9,41.75],y:"2015",d:"Live set near Manresa, Barcelona."},
+  {n:"Transition",c:"Spain",k:"Europe",p:[-6.52,37.26],y:"2012",d:"Live set in Almonte, by Doñana."},
+  {n:"Sadhana Open Air",c:"Poland",k:"Europe",p:[18.65,54.35],y:"2013",d:"Live set near Gdańsk."},
+  {n:"Project: Everglades",c:"Sweden",k:"Europe",p:[11.3,58.45],y:"2015",d:"On the Swedish west coast."},
+  {n:"Halkidiki Dance Festival",c:"Greece",k:"Europe",p:[23.8,40.1],y:"2012",d:"Live set on Sithonia."},
+  {n:"Cosmic Circus Gathering",c:"Switzerland",k:"Europe",p:[7.59,47.56],y:"2012"},
+  {n:"Origin",c:"South Africa",k:"Africa",p:[19.29,-33.98],img:"h4"},
+  {n:"Rezonance",c:"South Africa",k:"Africa",p:[18.6,-34.1],y:"NYE 2014"},
+  {n:"The Experience",c:"Thailand",k:"Asia",p:[99.83,10.07],y:"NYE 2013",d:"New Year on Koh Tao."},
+  {n:"Sunburn",c:"India",k:"Asia",p:[73.74,15.6]},
+  {n:"Ritual",c:"Mexico",k:"America",p:[-99.13,19.43]},
+  {club:1,n:"Madrid",c:"Spain",k:"Europe",p:[-3.7,40.42],y:"2011 – 2018",d:"Home city: Sala Clonex, the Maharetta label party at Random, KREAM at Ya'sta and Sala Caracol."},
+  {club:1,n:"Amsterdam",c:"Netherlands",k:"Europe",p:[4.9,52.37],y:"2013",d:"Equinox nights and the Maharetta label party at Pand 14, with a three-hour live set."},
+  {club:1,n:"Athens",c:"Greece",k:"Europe",p:[23.69,37.99],y:"2012",d:"Pure Energy at X-Battery."},
+  {club:1,n:"Bremen",c:"Germany",k:"Europe",p:[8.77,53.1],y:"2014",d:"Psyraldynamic MoonShine, two-hour live set."},
+  {club:1,n:"Hamburg",c:"Germany",k:"Europe",p:[9.92,53.59],y:"2021",d:"Psy-Spirits at Edelfettwerk."},
+  {club:1,n:"Turin",c:"Italy",k:"Europe",p:[7.65,45.02],y:"2016",d:"Time Stretch 6.0, live."},
+  {club:1,n:"Vienna",c:"Austria",k:"Europe",p:[16.37,48.2],y:"2018",d:"Flow in the City."},
+  {club:1,n:"Stockholm",c:"Sweden",k:"Europe",p:[18.07,59.33],y:"2017",d:"Axalmia Octoberfest, live."},
+  {club:1,n:"Valais",c:"Switzerland",k:"Europe",p:[7.74,46.31],y:"2019",d:"Halloween and New Year's Eve at 7th Heaven."}
 ];
-$('#fest').innerHTML=fest.map((f,i)=>`<li><button data-i="${i}"><b>${f.n}${f.w?`<em>${f.w}</em>`:''}</b><span>${f.c}</span></button></li>`).join('');
+$('#fest').innerHTML=fest.map((f,i)=>`${(f.club&&!fest[i-1].club)?'<li class="fh">Club nights</li>':i?'':'<li class="fh">Festivals</li>'}<li><button data-i="${i}"><b>${f.n}${f.w?`<em>${f.w}</em>`:''}</b><span>${f.c}${f.y?' · '+f.y:''}</span></button></li>`).join('');
 const nC=new Set(fest.map(f=>f.c)).size,nK=new Set(fest.map(f=>f.k)).size;
 $('#count').innerHTML=`<div><b>${nC}</b><span>countries</span></div><div><b>${nK}</b><span>continents</span></div>`;
 const gal=[["h6","On stage"],["h5","Daytime set"],["h4","Origin, South Africa"],["h8","City stage"],["h2-color","Maharetta Records"],["h1","Off stage"]];
@@ -433,7 +451,7 @@ const proj=[
   {n:"Delysid",t:"Full on psytrance · with Amplify",c:[255,91,58],k:7,
    p:"The duo of Hypnoise and Amplify (Andrew Olavarrieta), longtime friends and producers. Back with a renewed vision: powerful, immersive full on with deep atmospheres, driving grooves and intricate sound design, and a return to the scene's main stages, Ozora included.",
    tr:"High on Acid · Taraab · Synthetic Jungle · Virtual Simulation · FCKN Party · Live at Ozora Festival 2026",
-   l:[["Beatport","https://www.beatport.com/release/high-on-acid/7380032"],["Bandcamp","https://amplifymx.bandcamp.com/track/delysid-virtual-simulation"],["Amplify","https://amplifypsy.com"]],
+   l:[["Spotify","https://open.spotify.com/artist/4UqWwtbDCOXwPNLpsiy1Nx"],["Beatport","https://www.beatport.com/release/high-on-acid/7380032"],["Bandcamp","https://amplifymx.bandcamp.com/track/delysid-virtual-simulation"],["Amplify","https://amplifypsy.com"]],
    e:"https://soundcloud.com/amplifybooking/delysid-amplify-mx-hypnoise-1"},
   {n:"Concha's Nest",t:"The newest project · debut in the works",c:[120,200,190],k:6,
    p:"The newest Hypnoise project, still in the nest: a fresh sound with the debut music finished and looking for its home. Labels can ask for the private preview.",
@@ -551,7 +569,7 @@ const flyTo=p=>{
 };
 const open=i=>{
   sel=i;spin=false;const f=fest[i];
-  body.innerHTML=`${f.img?`<img src="img/${f.img}.jpg" alt="Hypnoise at ${esc(f.n)}">`:''}<h3>${esc(f.n)}</h3><p>${esc(f.c)}${f.w?' · '+esc(f.w):''}</p>${f.d?`<p>${esc(f.d)}</p>`:''}`;
+  body.innerHTML=`${f.img?`<img src="img/${f.img}.jpg" alt="Hypnoise at ${esc(f.n)}">`:''}<h3>${esc(f.n)}</h3><p>${esc(f.c)}${f.y?' · '+esc(f.y):''}${f.w?' · '+esc(f.w):''}</p>${f.d?`<p>${esc(f.d)}</p>`:''}`;
   card.hidden=false;flyTo(f.p);
   document.querySelectorAll('#fest button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
 };
