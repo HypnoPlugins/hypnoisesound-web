@@ -136,6 +136,10 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .gcard h3{font-size:20px}
 .gcard p{color:var(--mute);font-size:14.5px;margin:6px 0 0}
 .gcard .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--ink);font-size:18px;cursor:pointer}
+.gzoom{position:absolute;right:3%;bottom:4%;display:flex;flex-direction:column;gap:6px;z-index:2}
+.gzoom button{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:22px;line-height:1;color:var(--ink);background:rgba(20,18,26,.75);border:1px solid rgba(242,193,78,.3);transition:background .2s}
+.gzoom button:hover{background:rgba(255,91,58,.25)}
+.gzoom button:focus-visible{outline:2px solid var(--gold)}
 .ghint{position:absolute;right:4%;top:3%;color:var(--mute);font-size:13px}
 @media(max-width:860px){.stages{grid-template-columns:minmax(0,1fr)}.globe{order:-1}}
 .labels{color:var(--mute)}
@@ -204,6 +208,7 @@ footer .lab img{height:40px;width:auto;opacity:.8}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0c0b0f">
@@ -308,8 +313,9 @@ footer .lab img{height:40px;width:auto;opacity:.8}
         <ul class="fest" id="fest"></ul>
       </div>
       <div class="globe" id="globe">
+        <div class="gzoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
         <canvas id="gcv" aria-label="Spinning globe with the festivals Hypnoise has played. Use the list to open each one."></canvas>
-        <span class="ghint">Drag to spin · tap a point</span>
+        <span class="ghint">Drag to spin · scroll or pinch to zoom</span>
         <div class="gcard" id="gcard" hidden><button class="x" id="gx" aria-label="Close">×</button><div id="gbody"></div></div>
       </div>
     </div>
@@ -521,12 +527,13 @@ const fest=window.hgFest,box=document.getElementById('globe'),cv=document.getEle
 const card=document.getElementById('gcard'),body=document.getElementById('gbody');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const proj=d3.geoOrthographic().clipAngle(90);
-let rot=[-10,-20,0],dots=[],sel=-1,hov=-1,spin=!still,size=0,dpr=1,anim=null,drag=null;
+let rot=[-10,-20,0],dots=[],sel=-1,hov=-1,spin=!still,size=0,dpr=1,anim=null,drag=null,z=1,land=null,zanim=null;const ptrs=new Map();
+const R0=()=>size/2-6,path=d3.geoPath(proj,g);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);size=cv.clientWidth;cv.width=size*dpr;cv.height=size*dpr;g.setTransform(dpr,0,0,dpr,0,0);proj.translate([size/2,size/2]).scale(size/2-6)};
+const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);size=cv.clientWidth;cv.width=size*dpr;cv.height=size*dpr;g.setTransform(dpr,0,0,dpr,0,0);proj.translate([size/2,size/2]).scale(R0()*z)};
 const gro=new ResizeObserver(resize);gro.observe(cv);resize();
 fetch('js/land-110m.json').then(r=>r.json()).then(t=>{
-  const land=topojson.feature(t,t.objects.land);
+  land=topojson.feature(t,t.objects.land);
   for(let lat=-58;lat<=78;lat+=1.7){
     const step=1.7/Math.max(.25,Math.cos(lat*Math.PI/180));
     for(let lon=-180;lon<180;lon+=step) if(d3.geoContains(land,[lon,lat])) dots.push([lon,lat]);
@@ -534,20 +541,24 @@ fetch('js/land-110m.json').then(r=>r.json()).then(t=>{
 });
 const visible=p=>d3.geoDistance(p,[-rot[0],-rot[1]])<Math.PI/2-.02;
 const frame=t=>{
-  if(spin&&!drag&&!anim) rot[0]+=.06;
-  proj.rotate(rot);
-  const r=proj.scale(),c=size/2;
+  if(spin&&!drag&&!anim&&z<1.3) rot[0]+=.06;
+  proj.rotate(rot).scale(R0()*z);
+  const r=proj.scale(),c=size/2,rv=R0();
+  const inView=(x,y)=>Math.hypot(x-c,y-c)<rv-4;
   g.clearRect(0,0,size,size);
+  g.save();g.beginPath();g.arc(c,c,rv,0,Math.PI*2);g.clip();
   const sph=g.createRadialGradient(c-r*.35,c-r*.4,r*.1,c,c,r);
   sph.addColorStop(0,'#231d2a');sph.addColorStop(1,'#0e0c12');
   g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.fillStyle=sph;g.fill();
-  g.strokeStyle='rgba(242,193,78,.25)';g.lineWidth=1;g.stroke();
+  if(land&&z>1.5){g.beginPath();path(land);g.fillStyle=`rgba(242,193,78,${Math.min(.08,(z-1.5)*.05)})`;g.fill();g.strokeStyle=`rgba(242,193,78,${Math.min(.45,(z-1.5)*.3)})`;g.lineWidth=.8;g.stroke()}
   g.fillStyle='rgba(242,193,78,.55)';
-  for(const d of dots){ if(!visible(d))continue; const [x,y]=proj(d); g.fillRect(x-1,y-1,2,2) }
+  for(const d of dots){ if(!visible(d))continue; const [x,y]=proj(d); if(z>1&&!inView(x,y))continue; g.fillRect(x-1,y-1,2,2) }
+  g.restore();
+  g.beginPath();g.arc(c,c,Math.min(r,rv),0,Math.PI*2);g.strokeStyle='rgba(242,193,78,.25)';g.lineWidth=1;g.stroke();
   const ph=((t/1000)%(60/145))/(60/145);
   fest.forEach((f,i)=>{
     if(!visible(f.p))return;
-    const [x,y]=proj(f.p),on=i===sel||i===hov;
+    const [x,y]=proj(f.p),on=i===sel||i===hov;if(!inView(x,y))return;
     g.beginPath();g.arc(x,y,(on?10:7)+ph*12,0,Math.PI*2);g.strokeStyle=`rgba(255,91,58,${.7*(1-ph)})`;g.lineWidth=1.5;g.stroke();
     g.beginPath();g.arc(x,y,on?7:5,0,Math.PI*2);g.fillStyle=on?'#f2c14e':'#ff5b3a';g.fill();
     if(on){g.font='600 14px Manrope, sans-serif';const w=g.measureText(f.n).width,lx=x+w+30>size?x-w-14:x+12;g.fillStyle='rgba(12,11,15,.8)';g.fillRect(lx-6,y-12,w+12,22);g.fillStyle='#f1ebe1';g.fillText(f.n,lx,y+4)}
@@ -555,8 +566,13 @@ const frame=t=>{
   requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
+const zoomTo=(nz,dur=350)=>{nz=Math.max(1,Math.min(12,nz));if(still||!dur){z=nz;return}const z0=z,t0=performance.now();zanim=t0;const st=n=>{if(zanim!==t0)return;const k=Math.min(1,(n-t0)/dur);z=z0*Math.pow(nz/z0,d3.easeCubicOut(k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+document.getElementById('zin').onclick=()=>{spin=false;zoomTo(z*1.8)};
+document.getElementById('zout').onclick=()=>zoomTo(z/1.8);
+cv.addEventListener('wheel',e=>{e.preventDefault();zanim=null;spin=false;z=Math.max(1,Math.min(12,z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018))))},{passive:false});
 const flyTo=p=>{
-  const from=rot.slice(),to=[-p[0],-p[1]+8,0];
+  if(z<3.2)zoomTo(sel>=0&&fest[sel].k==='Europe'?4:2.6,900);
+  const from=rot.slice(),to=[-p[0],-p[1]+8/z,0];
   while(to[0]-from[0]>180)to[0]-=360; while(from[0]-to[0]>180)to[0]+=360;
   const it=d3.interpolate(from,to),t0=performance.now(),dur=still?1:900;
   anim=true;
@@ -572,12 +588,13 @@ const open=i=>{
 const close=()=>{sel=-1;card.hidden=true;spin=!still;document.querySelectorAll('#fest button').forEach(b=>b.classList.remove('on'))};
 document.getElementById('gx').onclick=close;
 document.querySelectorAll('#fest button').forEach(b=>b.onclick=()=>{open(+b.dataset.i);if(innerWidth<860)box.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:rot.slice(),moved:false};cv.setPointerCapture(e.pointerId)});
-const hit=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,bd=22;fest.forEach((f,i)=>{if(!visible(f.p))return;const [px,py]=proj(f.p),dd=Math.hypot(px-x,py-y);if(dd<bd){bd=dd;best=i}});return best};
+cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);if(ptrs.size===2){const [a,b]=[...ptrs.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),z0:z,moved:true};return}drag={x:e.clientX,y:e.clientY,r:rot.slice(),moved:false}});
+const endPtr=e=>{ptrs.delete(e.pointerId)};cv.addEventListener('pointercancel',e=>{endPtr(e);drag=null});
+const hit=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,bd=22;fest.forEach((f,i)=>{if(!visible(f.p))return;const [px,py]=proj(f.p),dd=Math.hypot(px-x,py-y);if(Math.hypot(px-size/2,py-size/2)>R0()-4)return;if(dd<bd){bd=dd;best=i}});return best};
 cv.addEventListener('pointerleave',()=>{hov=-1});
-cv.addEventListener('pointermove',e=>{if(!drag){hov=hit(e);cv.style.cursor=hov>=0?'pointer':'';return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;const k=90/proj.scale();rot=[drag.r[0]+dx*k,Math.max(-70,Math.min(70,drag.r[1]-dy*k)),0]});
+cv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(drag&&drag.pinch){if(ptrs.size===2){const [a,b]=[...ptrs.values()];zanim=null;spin=false;z=Math.max(1,Math.min(12,drag.z0*Math.hypot(a[0]-b[0],a[1]-b[1])/drag.pinch))}return}if(!drag){hov=hit(e);cv.style.cursor=hov>=0?'pointer':'';return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;const k=90/proj.scale();rot=[drag.r[0]+dx*k,Math.max(-70,Math.min(70,drag.r[1]-dy*k)),0]});
 cv.addEventListener('pointerup',e=>{
-  const d=drag;drag=null;if(!d||d.moved)return;
+  endPtr(e);const d=drag;if(d&&d.pinch&&ptrs.size){return}drag=null;if(!d||d.moved)return;
   const best=hit(e);
   if(best>=0)open(best);else if(sel>=0)close();
 });
