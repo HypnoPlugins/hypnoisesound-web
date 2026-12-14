@@ -683,7 +683,7 @@ const open=i=>{
   card.hidden=false;flyTo(f.p);
   document.querySelectorAll('#fest button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
 };
-const close=()=>{sel=-1;card.hidden=true;spin=!still;document.querySelectorAll('#fest button').forEach(b=>b.classList.remove('on'))};
+const close=()=>{sel=-1;card.hidden=true;spin=!still;zoomTo(1,900);document.querySelectorAll('#fest button').forEach(b=>b.classList.remove('on'))};
 document.getElementById('gx').onclick=close;
 document.querySelectorAll('#fest button').forEach(b=>b.onclick=()=>{open(+b.dataset.i);if(innerWidth<860)box.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
 cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);if(ptrs.size===2){const [a,b]=[...ptrs.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),z0:z,moved:true};return}drag={x:e.clientX,y:e.clientY,r:rot.slice(),moved:false}});
