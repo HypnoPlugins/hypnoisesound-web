@@ -287,6 +287,13 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .sent .ok{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--acc);color:#140604;font-size:28px;font-weight:700}
 .sent p{color:var(--mute);margin:0 auto}
 .bform .fnote.err{color:#ff8a70}
+.news{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.newsin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:22px;background:rgba(20,18,26,.72)}
+.newsin h2{font-size:clamp(30px,4vw,48px)}
+.newsin p{color:var(--mute);margin:12px 0 0}
+.newsin .join .jnote{text-align:left}
+@media(max-width:760px){.newsin{grid-template-columns:minmax(0,1fr)}}
+
 .bform .acts{border:0;margin:0;padding:0;min-width:0}
 .bform .acts legend{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em;padding:0;margin-bottom:8px}
 .bform .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -497,6 +504,13 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="wide fnote" id="fnote" role="status">Or write directly to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.</p>
     </form>
+  </div>
+</section>
+
+<section class="band news" id="newsletter">
+  <div class="in newsin">
+    <div><span class="kick">Newsletter</span><h2>Stay in the loop</h2><p>New releases, gig dates and HypnoPlugins offers, straight to your inbox. A few emails a year, never spam.</p></div>
+    <form class="join" data-interest="Hypnoise newsletter" data-note="We only use your email for the newsletter. Unsubscribe anytime."><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn hot" type="submit">Subscribe</button></form>
   </div>
 </section>
 
@@ -1103,5 +1117,6 @@ if(window.hypnoFeed)addVids(window.hypnoFeed);else document.addEventListener('hy
 </script>
 <script>document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 </script>
+<script src="/plugins/join.js" defer></script>
 </body>
 </html>

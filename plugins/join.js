@@ -3,17 +3,18 @@
 (() => {
   const KIT_FORM = '';
   const css = `.join{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.join input[type=email]{flex:1 1 220px;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px var(--f)}
-.join input[type=email]:focus{outline:none;border-color:var(--acc)}
+.join input[type=email]{flex:1 1 220px;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(12,11,15,.7);color:var(--ink);font:500 16px var(--f)}
+.join input[type=email]:focus{outline:none;border-color:var(--acc,var(--gold))}
 .join .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .join .jnote{flex-basis:100%;margin:2px 0 0;color:var(--mute);font-size:13.5px}
 .join .jnote.err{color:#ff8a70}
 .join button[disabled]{opacity:.6;cursor:wait}
-.joined{margin-top:6px;padding:14px 16px;border-radius:10px;border:1px solid var(--acc2);background:rgba(138,127,208,.12);font-weight:600}`;
+.joined{margin-top:6px;padding:14px 16px;border-radius:10px;border:1px solid var(--acc2,var(--gold));background:rgba(138,127,208,.12);font-weight:600}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.querySelectorAll('form.join').forEach(form => {
     const interest = form.dataset.interest || 'HypnoPlugins news';
-    form.insertAdjacentHTML('beforeend', '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="jnote" role="status">Launches, offers and bundles. No spam, unsubscribe anytime.</p>');
+    form.insertAdjacentHTML('beforeend', '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="jnote" role="status"></p>');
+    form.querySelector('.jnote').textContent = form.dataset.note || 'Launches, offers and bundles. No spam, unsubscribe anytime.';
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const email = form.querySelector('input[type=email]').value.trim(), btn = form.querySelector('button'), note = form.querySelector('.jnote');
