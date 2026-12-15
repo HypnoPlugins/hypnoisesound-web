@@ -273,6 +273,14 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .bform .frow{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .bform .fnote{color:var(--mute);font-size:14px;margin:0;text-align:left;max-width:none}
 .fnote a{color:var(--ink)}
+.bform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bform{position:relative}
+.bform button[disabled]{opacity:.6;cursor:wait}
+.sent{max-width:860px;margin:0 auto;padding:44px 28px;border-radius:20px;background:rgba(20,18,26,.88);border:1px solid rgba(242,193,78,.5);text-align:center}
+.sent b{display:block;font:500 clamp(24px,3vw,32px) var(--h);margin:10px 0 10px;color:var(--ink)}
+.sent .ok{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--acc);color:#140604;font-size:28px;font-weight:700}
+.sent p{color:var(--mute);margin:0 auto}
+.bform .fnote.err{color:#ff8a70}
 @media(max-width:640px){.bform{grid-template-columns:minmax(0,1fr);padding:20px}}
 footer{border-top:1px solid var(--line);padding:34px var(--gut) calc(34px + env(safe-area-inset-bottom,0px))}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
@@ -474,7 +482,8 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <label>Expected audience<input name="cap" inputmode="numeric" placeholder="e.g. 3000"></label>
       <label class="wide">Message<textarea name="msg" rows="4" placeholder="Stage, set length, time slot, travel, anything we should know"></textarea></label>
       <div class="wide frow"><button class="btn hot" type="submit">Send booking request</button><a class="btn" href="presskit/Hypnoise-Press-Kit-2026.pdf" target="_blank" rel="noopener">Press kit (PDF) ↓</a></div>
-      <p class="wide fnote" id="fnote">Opens your email app with everything filled in, ready to send to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.</p>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="wide fnote" id="fnote" role="status">Or write directly to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.</p>
     </form>
   </div>
 </section>
@@ -591,11 +600,20 @@ const geo=(c,seed,n)=>{
   for(let i=0;i<n*2;i++){const a=i*Math.PI/n+seed;s+=`<line x1="100" y1="100" x2="${(100+Math.cos(a)*92).toFixed(1)}" y2="${(100+Math.sin(a)*92).toFixed(1)}" stroke="${k}" stroke-opacity=".25"/>`}
   return s+`<circle cx="100" cy="100" r="7" fill="${k}"/></svg>`;
 };
-$('#bform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
-  const subj=`Booking request: ${g('act')} at ${g('event')}${g('date')?' · '+g('date'):''}`;
-  const body=[`Name: ${g('name')}`,`Email: ${g('email')}`,`Event: ${g('event')}`,`Place: ${g('place')}`,`Date: ${g('date')||'to be confirmed'}`,`Act: ${g('act')}`,`Type: ${g('type')}`,`Expected audience: ${g('cap')||'-'}`,'',g('msg')].join('\n');
-  location.href=`mailto:hypnoisesound@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  $('#fnote').innerHTML='Your email app should open now with the request ready. If nothing happens, write to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.'});
+$('#bform').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,f=new FormData(form),g=k=>(f.get(k)||'').toString().trim(),btn=form.querySelector('button[type=submit]'),note=$('#fnote');
+  if(g('_honey'))return;
+  btn.disabled=true;btn.textContent='Sending…';note.classList.remove('err');
+  const data={name:g('name'),email:g('email'),event:g('event'),place:g('place'),date:g('date')||'to be confirmed',act:g('act'),type:g('type'),audience:g('cap')||'-',message:g('msg'),
+    _subject:`Booking request: ${g('act')} at ${g('event')}${g('date')?' · '+g('date'):''}`,_replyto:g('email'),_template:'table',_captcha:'false'};
+  try{const r=await fetch('https://formsubmit.co/ajax/hypnoisesound@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    const d=document.createElement('div');d.className='sent';d.setAttribute('role','status');
+    d.innerHTML=`<div class="ok" aria-hidden="true">✓</div><b>Request sent</b><p>Thanks, ${g('name').replace(/[<>&"]/g,'')}. We will get back to you at ${g('email').replace(/[<>&"]/g,'')} very soon.</p>`;
+    form.replaceWith(d);d.scrollIntoView({block:'center',behavior:'smooth'});
+  }catch(err){btn.disabled=false;btn.textContent='Send booking request';note.classList.add('err');
+    note.innerHTML='Sorry, the request could not be sent. Please try again or write to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.'}
+});
 const step=d=>{const t=$('#track'),w=t.firstElementChild.getBoundingClientRect().width+18,n=Math.max(1,Math.floor(t.clientWidth/w));t.scrollTo({left:Math.max(0,Math.min(t.scrollWidth-t.clientWidth,Math.round(t.scrollLeft/w+d*n)*w)),behavior:'smooth'})};
 const trState=()=>{const t=$('#track'),max=t.scrollWidth-t.clientWidth-4;$('#prev').disabled=t.scrollLeft<=4;$('#next').disabled=t.scrollLeft>=max;$('#trwrap').classList.toggle('end',t.scrollLeft>=max);if(t.scrollLeft>40)$('#hint').style.opacity='.45'};
 $('#track').addEventListener('scroll',trState,{passive:true});addEventListener('resize',trState);trState();
