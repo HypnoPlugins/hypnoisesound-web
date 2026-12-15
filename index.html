@@ -348,10 +348,11 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <span class="kick">Biography</span>
       <h2>Riding the wave of the psychedelic dancefloor</h2>
       <p class="lead" style="margin-top:22px">Hypnoise is Juan Fontoira: producer, DJ and label boss from Madrid, hooked on the dancefloor since his first desert party in Morocco in 1999.</p>
+      <p>It all started with <b>Delysid</b>. In 2000 Juan teamed up with his friend Andrew Olavarrieta, the Mexican-British producer known as <b>Amplify</b>, and Delysid became his first project: full on psytrance made by two friends for more than twenty-five years now. The duo came back strong in 2022 with <b>Return to the Salsa</b>, followed by <b>FCKN Party</b>, <b>Virtual Simulation</b>, <b>Synthetic Jungle</b>, <b>Taraab</b> and <b>High on Acid</b>, and in 2026 Delysid played the <b>Ozora Main Stage</b>. Today Juan and Andrew also run Maharetta Records together.</p>
       <p>Signed to Antu Records and Maharetta Records in 2010, Hypnoise started as a duo and is now Juan's solo mission. The first release, <b>L.S.D. (Logical Structures Database)</b>, topped the charts and got played everywhere. The remix EP <b>Retrospective</b>, with Sonic Species, Ital and Tron, reached the worldwide top 5, and the debut album <b>Dimensional Shifting</b> (Antu Records, 2014) went to number one on charts around the globe. In 2018 came the second album, <b>Dance Among the Spirits</b>, on Sacred Technology.</p>
       <p>Since then he has been riding the wave, traveling and rocking the most prestigious festivals and parties on the planet: <b>Ozora</b> (Hungary), <b>Boom</b> (Portugal), <b>Freqs of Nature</b> (Germany), <b>Shankra</b> (Switzerland), <b>Hadra</b> (France), <b>Respect</b> (Brazil), <b>Quantum Awakening</b> (USA), <b>Sunshine</b> (Japan), <b>Orin Aya</b> (Australia), <b>OverDrive</b> (Japan), <b>The Experience</b> (Thailand), <b>Sunburn</b> (India), <b>Ritual</b> (Mexico), <b>Indigo</b> (Egypt), <b>Rezonance</b> and <b>Origin</b> (South Africa)… and the list goes on.</p>
       <p>Maharetta Records, his own label and the first psytrance label in Spain, reached its 300th release in 2026 with <b>Hypnoise Re:coded</b>: twelve Hypnoise tracks rebuilt by Galactic Explorers, Amplify, West Galaxy and more.</p>
-      <p>One sound is never enough. With Amplify he is <b>Delysid</b>, a full on duo more than twenty years in the making that took the Ozora Main Stage in 2026. <b>Sorry 4 Tomorrow</b> is his psytech project with Jaime Cámara, <b>StarSeed</b> the progressive one, <b>Chacruna</b> his bridge to Ital in Chile, and <b>Concha's Nest</b> the newest one, about to fly. Off stage, he builds the instruments he plays with: <b>HypnoPlugins</b>.</p>
+      <p>One sound is never enough. Besides Delysid, <b>Sorry 4 Tomorrow</b> is his psytech project with Jaime Cámara, <b>StarSeed</b> the progressive one, <b>Chacruna</b> his bridge to Ital in Chile, and <b>Concha's Nest</b> the newest one, about to fly. Off stage, he builds the instruments he plays with: <b>HypnoPlugins</b>.</p>
       <div class="stats">
         <div><b>2010</b><span>First signing</span></div>
         <div><b>300</b><span>Maharetta releases</span></div>
@@ -600,19 +601,24 @@ const geo=(c,seed,n)=>{
   for(let i=0;i<n*2;i++){const a=i*Math.PI/n+seed;s+=`<line x1="100" y1="100" x2="${(100+Math.cos(a)*92).toFixed(1)}" y2="${(100+Math.sin(a)*92).toFixed(1)}" stroke="${k}" stroke-opacity=".25"/>`}
   return s+`<circle cx="100" cy="100" r="7" fill="${k}"/></svg>`;
 };
+const W3F='';// Web3Forms access key for hypnoisesound@gmail.com; empty = FormSubmit
 $('#bform').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,f=new FormData(form),g=k=>(f.get(k)||'').toString().trim(),btn=form.querySelector('button[type=submit]'),note=$('#fnote');
   if(g('_honey'))return;
   btn.disabled=true;btn.textContent='Sending…';note.classList.remove('err');
-  const data={name:g('name'),email:g('email'),event:g('event'),place:g('place'),date:g('date')||'to be confirmed',act:g('act'),type:g('type'),audience:g('cap')||'-',message:g('msg'),
-    _subject:`Booking request: ${g('act')} at ${g('event')}${g('date')?' · '+g('date'):''}`,_replyto:g('email'),_template:'table',_captcha:'false'};
-  try{const r=await fetch('https://formsubmit.co/ajax/hypnoisesound@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const subj=`Booking request: ${g('act')} at ${g('event')}${g('date')?' · '+g('date'):''}`;
+  const fields={name:g('name'),email:g('email'),event:g('event'),place:g('place'),date:g('date')||'to be confirmed',act:g('act'),type:g('type'),audience:g('cap')||'-',message:g('msg')};
+  const mail='mailto:hypnoisesound@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(Object.entries(fields).map(([k,v])=>k==='message'?'\n'+v:`${k[0].toUpperCase()+k.slice(1)}: ${v}`).join('\n'));
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+  try{const r=W3F?await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F,subject:subj,from_name:'hypnoisesound.com',replyto:g('email'),...fields})})
+      :await fetch('https://formsubmit.co/ajax/hypnoisesound@gmail.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...fields,_subject:subj,_replyto:g('email'),_template:'table',_captcha:'false'})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
     const d=document.createElement('div');d.className='sent';d.setAttribute('role','status');
     d.innerHTML=`<div class="ok" aria-hidden="true">✓</div><b>Request sent</b><p>Thanks, ${g('name').replace(/[<>&"]/g,'')}. We will get back to you at ${g('email').replace(/[<>&"]/g,'')} very soon.</p>`;
     form.replaceWith(d);d.scrollIntoView({block:'center',behavior:'smooth'});
-  }catch(err){btn.disabled=false;btn.textContent='Send booking request';note.classList.add('err');
-    note.innerHTML='Sorry, the request could not be sent. Please try again or write to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.'}
+  }catch(err){btn.disabled=false;btn.textContent='Try again';note.classList.add('err');
+    note.innerHTML=`The request could not be sent right now. <a href="${mail.replace(/"/g,'%22')}">Send it from your email app</a> instead: everything is already filled in.`}
+  finally{clearTimeout(tm)}
 });
 const step=d=>{const t=$('#track'),w=t.firstElementChild.getBoundingClientRect().width+18,n=Math.max(1,Math.floor(t.clientWidth/w));t.scrollTo({left:Math.max(0,Math.min(t.scrollWidth-t.clientWidth,Math.round(t.scrollLeft/w+d*n)*w)),behavior:'smooth'})};
 const trState=()=>{const t=$('#track'),max=t.scrollWidth-t.clientWidth-4;$('#prev').disabled=t.scrollLeft<=4;$('#next').disabled=t.scrollLeft>=max;$('#trwrap').classList.toggle('end',t.scrollLeft>=max);if(t.scrollLeft>40)$('#hint').style.opacity='.45'};
@@ -951,7 +957,7 @@ gdraw();
 const sc=u=>'https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23ff5b3a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';
 const proj=[
   {n:"Delysid",t:"Full on psytrance · with Amplify",c:[255,91,58],k:7,
-   p:"The duo of Hypnoise and Amplify (Andrew Olavarrieta), longtime friends and producers. Back with a renewed vision: powerful, immersive full on with deep atmospheres, driving grooves and intricate sound design, and a return to the scene's main stages, Ozora included.",
+   p:"Juan's first project, started in 2000 with his friend Andrew Olavarrieta (Amplify): more than twenty-five years of full on together. Back with a renewed vision: powerful, immersive full on with deep atmospheres, driving grooves and intricate sound design, and a return to the scene's main stages, Ozora included.",
    tr:"High on Acid · Taraab · Synthetic Jungle · Virtual Simulation · FCKN Party · Live at Ozora Festival 2026",
    l:[["Spotify","https://open.spotify.com/artist/4UqWwtbDCOXwPNLpsiy1Nx"],["Bandcamp","https://maharettarecords.bandcamp.com/track/delysid-high-on-acid"],["Amplify","https://amplifypsy.com"]],
    e:"https://soundcloud.com/amplifybooking/delysid-amplify-mx-hypnoise-1"},
