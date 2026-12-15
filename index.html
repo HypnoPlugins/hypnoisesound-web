@@ -164,6 +164,8 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .player iframe,.player img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .player button{position:absolute;inset:0;border:0;background:none;cursor:pointer;padding:0}
 .player button::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--acc);color:#140604;font-size:26px;display:grid;place-items:center;padding-left:5px;box-sizing:border-box}
+.player .shield{position:absolute;inset:0;border:0;background:rgba(12,11,15,.82) center/cover no-repeat;cursor:pointer}
+.player .shield.end{box-shadow:inset 0 0 0 2000px rgba(12,11,15,.35)}
 .ptitle{margin:14px 0 4px;font-family:var(--h);font-weight:500;font-size:19px}
 .pmeta{color:var(--mute);font-size:14px;margin:0}
 .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:22px}
@@ -1050,13 +1052,20 @@ v.addEventListener('timeupdate',()=>{let k=0;for(let i=0;i<ch.length;i++)if(v.cu
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!still||!v.muted){v.preload='auto';v.play().catch(()=>{})}}else v.pause()}),{threshold:.35}).observe(v);
 snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!v.muted));if(!v.muted)v.play().catch(()=>{})};
-const sets=[["-kx-gYb04Js", "Delysid at Ozora Festival", "Main Stage · Hungary · 2026 · with Amplify"], ["9oHogRk4qvo", "Live stream for Own Spirit", "Own Spirit Festival · 2020"], ["ML7YdRYZ1cc", "Live at Shankra Festival", "Switzerland · 2019"], ["YRP0kDeUDos", "Live at The Other Side Festival", "León, Mexico · 2019"], ["RGk8di0XKLU", "Live at Boom Festival", "Portugal · 2018 · full set"], ["tQ1DK-CIp80", "Surprise act at Shankra", "Switzerland · 2016"], ["aBcVmJcizus", "Live at Boom Festival", "Portugal · 2014"], ["ekPwke_H_w0", "Live at Transition Festival", "Spain · 2012"]];
+const sets=[["-kx-gYb04Js", "Delysid at Ozora Festival", "Main Stage · Hungary · 2026 · with Amplify"], ["9oHogRk4qvo", "Live stream for Own Spirit", "Own Spirit Festival · 2020"], ["ML7YdRYZ1cc", "Live at Shankra Festival", "Switzerland · 2019"], ["YRP0kDeUDos", "Live at The Other Side Festival", "León, Mexico · 2019"], ["RGk8di0XKLU", "Live at Boom Festival", "Portugal · 2018 · full set"], ["tQ1DK-CIp80", "Surprise act at Shankra", "Switzerland · 2016"], ["aBcVmJcizus", "Live at Boom Festival", "Portugal · 2014"]];
 const pl=document.getElementById('player'),pt=document.getElementById('ptitle'),pm=document.getElementById('pmeta'),box=document.getElementById('sets');
-const pick=(k,play)=>{const s=sets[k];pt.textContent=s[1];pm.textContent=s[2];
-  pl.innerHTML=play?`<iframe src="https://www.youtube-nocookie.com/embed/${s[0]}?autoplay=1&rel=0" title="${esc(s[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<img src="img/live/yt-${s[0]}.jpg" alt=""><button type="button" aria-label="Play ${esc(s[1])}"></button>`;
-  if(!play)pl.querySelector('button').onclick=()=>{v.pause();pick(k,true)};
-  if(play)v.pause();
-  box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k))};
+let yt=null,ytReady=null,cur=0;
+const api=()=>ytReady||(ytReady=new Promise(r=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}));
+const shield=(on,end)=>{let c=pl.querySelector('.shield');if(!on){if(c)c.remove();return}
+  if(!c){c=document.createElement('button');c.type='button';c.className='shield';pl.appendChild(c);c.onclick=()=>{if(yt)yt.playVideo()}}
+  c.classList.toggle('end',!!end);c.style.backgroundImage=end?`url(img/live/yt-${sets[cur][0]}.jpg)`:'';c.setAttribute('aria-label',(end?'Play again: ':'Resume: ')+sets[cur][1])};
+const pick=(k,play)=>{const s=sets[k];cur=k;pt.textContent=s[1];pm.textContent=s[2];
+  if(yt){yt.destroy();yt=null}
+  box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
+  if(!play){pl.innerHTML=`<img src="img/live/yt-${s[0]}.jpg" alt=""><button type="button" aria-label="Play ${esc(s[1])}"></button>`;pl.querySelector('button').onclick=()=>pick(k,true);return}
+  v.pause();pl.innerHTML='<div id="ytp"></div>';
+  api().then(()=>{if(cur!==k)return;yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:s[0],playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
+    events:{onStateChange:e=>{if(e.data===1)shield(false);else if(e.data===2)shield(true,false);else if(e.data===0)shield(true,true)}}})})};
 box.innerHTML=sets.map((s,k)=>`<button type="button" data-k="${k}"><img src="img/live/yt-${s[0]}.jpg" alt="" loading="lazy"><b>${esc(s[1])}</b><small>${esc(s[2])}</small></button>`).join('');
 box.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.k,true)};
 pick(0,false);
