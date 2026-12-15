@@ -8,7 +8,9 @@
    "date": "2026-11-20",
    "type": "album",
    "link": "https://maharettarecords.bandcamp.com/album/hypnoise-re-coded",
-   "cover": "img/cov/auto/1129288121.jpg"
+   "cover": "img/cov/auto/1129288121.jpg",
+   "raw": "Hypnoise Re:coded",
+   "artist": "Hypnoise"
   },
   {
    "id": "1060958432",
@@ -18,7 +20,9 @@
    "date": "2026-09-25",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/album/delysid-high-on-acid",
-   "cover": "img/cov/auto/1060958432.jpg"
+   "cover": "img/cov/auto/1060958432.jpg",
+   "raw": "High on Acid",
+   "artist": "Hypnoise"
   },
   {
    "id": "1018774381",
@@ -28,7 +32,9 @@
    "date": "2026-07-24",
    "type": "single",
    "link": "https://digitalom.bandcamp.com/track/taraab",
-   "cover": "img/cov/auto/1018774381.jpg"
+   "cover": "img/cov/auto/1018774381.jpg",
+   "raw": "Taraab",
+   "artist": "Hypnoise"
   },
   {
    "id": "859709522",
@@ -38,7 +44,9 @@
    "date": "2025-04-25",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/hypnoise-shivatree-the-vision-fiction-rmx",
-   "cover": "img/cov/auto/859709522.jpg"
+   "cover": "img/cov/auto/859709522.jpg",
+   "raw": "The Vision (Fiction (Rs) Rmx)",
+   "artist": "Hypnoise"
   },
   {
    "id": "859141982",
@@ -48,7 +56,9 @@
    "date": "2024-11-22",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/album/west-galaxy-hypnoise-arcane",
-   "cover": "img/cov/auto/859141982.jpg"
+   "cover": "img/cov/auto/859141982.jpg",
+   "raw": "Arcane",
+   "artist": "Hypnoise"
   },
   {
    "id": "859142052",
@@ -58,7 +68,9 @@
    "date": "2024-10-11",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/delysid-west-galaxy-baiana",
-   "cover": "img/cov/auto/859142052.jpg"
+   "cover": "img/cov/auto/859142052.jpg",
+   "raw": "Baiana",
+   "artist": "Hypnoise"
   },
   {
    "id": "859142042",
@@ -68,7 +80,9 @@
    "date": "2024-09-27",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/hypnoise-shivatree-the-vision-aktyum-rmx",
-   "cover": "img/cov/auto/859142042.jpg"
+   "cover": "img/cov/auto/859142042.jpg",
+   "raw": "The Vision (Aktyum Rmx)",
+   "artist": "Hypnoise"
   },
   {
    "id": "859142002",
@@ -78,7 +92,9 @@
    "date": "2024-06-21",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/hypnoise-unified-field-ana-valeriano-rmx",
-   "cover": "img/cov/auto/859142002.jpg"
+   "cover": "img/cov/auto/859142002.jpg",
+   "raw": "Unified Field (Ana Valeriano Rmx)",
+   "artist": "Hypnoise"
   },
   {
    "id": "859145092",
@@ -88,7 +104,9 @@
    "date": "2024-03-01",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/delysid-virtual-simulation",
-   "cover": "img/cov/auto/859145092.jpg"
+   "cover": "img/cov/auto/859145092.jpg",
+   "raw": "Virtual Simulation",
+   "artist": "Hypnoise"
   },
   {
    "id": "517194222",
@@ -97,8 +115,10 @@
    "label": "Tribeadelic",
    "date": "2023-12-25",
    "type": "single",
-   "link": "https://open.spotify.com/search/Mr%20Peculiar%20Aztecia",
-   "cover": "img/cov/auto/517194222.jpg"
+   "link": "https://www.beatport.com/search?q=Hypnoise%20Aztecia",
+   "cover": "img/cov/auto/517194222.jpg",
+   "raw": "Aztecia",
+   "artist": "Hypnoise"
   },
   {
    "id": "859720752",
@@ -108,7 +128,9 @@
    "date": "2023-12-08",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/hypnoise-aktyum-do-you-wanna-dance-aktyum-rmx",
-   "cover": "img/cov/auto/859720752.jpg"
+   "cover": "img/cov/auto/859720752.jpg",
+   "raw": "Do You Wanna Dance (Aktyum Remix)",
+   "artist": "Hypnoise"
   },
   {
    "id": "859728592",
@@ -118,7 +140,9 @@
    "date": "2023-05-12",
    "type": "single",
    "link": "https://maharettarecords.bandcamp.com/track/delysid-fckn-party",
-   "cover": "img/cov/auto/859728592.jpg"
+   "cover": "img/cov/auto/859728592.jpg",
+   "raw": "Fckn Party",
+   "artist": "Hypnoise"
   }
  ],
  "videos": [

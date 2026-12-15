@@ -1076,6 +1076,7 @@ v.addEventListener('timeupdate',()=>{let k=0;for(let i=0;i<ch.length;i++)if(v.cu
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!still||!v.muted){v.preload='auto';v.play().catch(()=>{})}}else v.pause()}),{threshold:.35}).observe(v);
 snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!v.muted));if(!v.muted)v.play().catch(()=>{})};
+// The first set is the featured one: it stays first, new channel uploads go right after it
 const sets=[["-kx-gYb04Js", "Delysid at Ozora Festival", "Main Stage · Hungary · 2026 · with Amplify"], ["9oHogRk4qvo", "Live stream for Own Spirit", "Own Spirit Festival · 2020"], ["ML7YdRYZ1cc", "Live at Shankra Festival", "Switzerland · 2019"], ["YRP0kDeUDos", "Live at The Other Side Festival", "León, Mexico · 2019"], ["RGk8di0XKLU", "Live at Boom Festival", "Portugal · 2018 · full set"], ["tQ1DK-CIp80", "Surprise act at Shankra", "Switzerland · 2016"], ["aBcVmJcizus", "Live at Boom Festival", "Portugal · 2014"]];
 const pl=document.getElementById('player'),pt=document.getElementById('ptitle'),pm=document.getElementById('pmeta'),box=document.getElementById('sets');
 let yt=null,ytReady=null,cur=0;
@@ -1096,7 +1097,7 @@ box.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.k,true)}
 pick(0,false);
 const addVids=f=>{if(!f||!f.videos)return;const cut=new Date(Date.now()-365*864e5).toISOString().slice(0,10),have=new Set(sets.map(x=>x[0]));
   const nv=f.videos.filter(x=>x.date>=cut&&!have.has(x.id)).map(x=>[x.id,x.title,'New on YouTube · '+x.date.slice(0,4)]);
-  if(!nv.length)return;sets.unshift(...nv);drawSets();if(!yt)pick(0,false);else cur+=nv.length};
+  if(!nv.length)return;sets.splice(1,0,...nv);drawSets();if(cur>0)cur+=nv.length;box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur))};
 if(window.hypnoFeed)addVids(window.hypnoFeed);else document.addEventListener('hypnofeed',()=>addVids(window.hypnoFeed),{once:true});
 }
 </script>

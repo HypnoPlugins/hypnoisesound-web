@@ -16,7 +16,7 @@ THUMBS = os.path.join(ROOT, 'img', 'live')
 
 DEEZER_ARTIST = 1210596                                # Hypnoise
 YT_CHANNEL = 'UCuCILZvdKY9KW1LeJep1uuw'                # youtube.com/c/hypnoisepsytrance
-BANDCAMPS = ['https://maharettarecords.bandcamp.com', 'https://hypnoise.bandcamp.com',
+BANDCAMPS = ['https://hypnoise.bandcamp.com', 'https://maharettarecords.bandcamp.com',
              'https://digitalom.bandcamp.com']
 LATEST = 12
 VIDEOS = 8
@@ -53,8 +53,11 @@ def save_image(url, path):
 
 
 def bandcamp_index():
-    idx = {}
+    """One title index per Bandcamp site, in BANDCAMPS order (the buy link prefers the first)."""
+    sites = []
     for base in BANDCAMPS:
+        idx = {}
+        sites.append(idx)
         try:
             s = get(base + '/music').decode('utf-8', 'ignore')
         except Exception as e:
@@ -72,7 +75,18 @@ def bandcamp_index():
             name = title.split(' - ', 1)[-1]
             for k in {norm(title), norm(name)}:
                 idx.setdefault(k, base + url if url.startswith('/') else url)
-    return idx
+    return sites
+
+
+def buy_link(title, artist, sites, links):
+    """Hypnoise Bandcamp, then Maharetta Bandcamp, then a manual link, then other Bandcamps, then Beatport."""
+    k = norm(title)
+    for i, idx in enumerate(sites):
+        if i == 2 and links.get(k):
+            return links[k]
+        if k in idx:
+            return idx[k]
+    return links.get(k) or 'https://www.beatport.com/search?q=' + urllib.request.quote(f'{artist} {title}')
 
 
 def pretty(t):
@@ -102,20 +116,19 @@ def releases(old):
         if len(out) >= LATEST:
             break
         rid = str(a['id'])
-        if rid in known and known[rid].get('link'):
-            r = known[rid]
+        if rid in known:
+            r = dict(known[rid])
         else:
             d = getjson(f'https://api.deezer.com/album/{rid}')
             if d.get('artist', {}).get('name', '').lower() in ('various artists', 'various'):
                 continue
             mains = [c['name'] for c in d.get('contributors', []) if c.get('role') == 'Main'] or [d['artist']['name']]
-            if bc is None:
-                bc = bandcamp_index()
-            k = norm(a['title'])
-            link = links.get(k) or bc.get(k) or \
-                'https://open.spotify.com/search/' + urllib.request.quote(f"{mains[0]} {a['title']}")
             r = {'id': rid, 'title': pretty(a['title']), 'by': credit(mains), 'label': short_label(d.get('label')),
-                 'date': a['release_date'], 'type': a['record_type'], 'link': link}
+                 'date': a['release_date'], 'type': a['record_type'], 'artist': mains[0], 'raw': a['title']}
+        if bc is None:
+            bc = bandcamp_index()
+        r['link'] = buy_link(r.get('raw', a['title']), r.get('artist', 'Hypnoise'), bc, links)
+        r['raw'], r['artist'] = a['title'], r.get('artist', 'Hypnoise')
         cover = os.path.join(COVERS, rid + '.jpg')
         if not save_image(a['cover_big'], cover):
             continue
