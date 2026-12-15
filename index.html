@@ -281,6 +281,15 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .sent .ok{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--acc);color:#140604;font-size:28px;font-weight:700}
 .sent p{color:var(--mute);margin:0 auto}
 .bform .fnote.err{color:#ff8a70}
+.bform .acts{border:0;margin:0;padding:0;min-width:0}
+.bform .acts legend{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em;padding:0;margin-bottom:8px}
+.bform .chips{display:flex;flex-wrap:wrap;gap:8px}
+.bform .chk{flex-direction:row;cursor:pointer}
+.bform .chk input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.bform .chk span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(12,11,15,.7);color:var(--ink);font:500 15px var(--f)}
+.bform .chk input:checked+span{border-color:var(--gold);background:rgba(255,190,90,.14);color:var(--gold)}
+.bform .chk input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.bform .opt{font-style:normal;font-weight:500;opacity:.7}
 @media(max-width:640px){.bform{grid-template-columns:minmax(0,1fr);padding:20px}}
 footer{border-top:1px solid var(--line);padding:34px var(--gut) calc(34px + env(safe-area-inset-bottom,0px))}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
@@ -475,13 +484,10 @@ footer .lab img{height:40px;width:auto;opacity:.8}
     <form class="bform" id="bform">
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Event or festival<input name="event" required></label>
-      <label>City and country<input name="place" required></label>
+      <label>City<input name="place" required autocomplete="address-level2"></label>
       <label>Date<input name="date" type="date"></label>
-      <label>Act<select name="act"><option>Hypnoise</option><option>Delysid (with Amplify)</option><option>Sorry 4 Tomorrow</option><option>StarSeed</option><option>Chacruna</option><option>Not sure yet</option></select></label>
-      <label>Type of event<select name="type"><option>Festival</option><option>Club night</option><option>Private event</option><option>Other</option></select></label>
-      <label>Expected audience<input name="cap" inputmode="numeric" placeholder="e.g. 3000"></label>
-      <label class="wide">Message<textarea name="msg" rows="4" placeholder="Stage, set length, time slot, travel, anything we should know"></textarea></label>
+      <fieldset class="wide acts"><legend>Which projects?</legend><div class="chips"><label class="chk"><input type="checkbox" name="act" value="Hypnoise" checked><span>Hypnoise</span></label><label class="chk"><input type="checkbox" name="act" value="Delysid"><span>Delysid</span></label><label class="chk"><input type="checkbox" name="act" value="Sorry 4 Tomorrow"><span>Sorry 4 Tomorrow</span></label><label class="chk"><input type="checkbox" name="act" value="StarSeed"><span>StarSeed</span></label><label class="chk"><input type="checkbox" name="act" value="Chacruna"><span>Chacruna</span></label><label class="chk"><input type="checkbox" name="act" value="Concha's Nest"><span>Concha's Nest</span></label></div></fieldset>
+      <label class="wide"><span>Message <i class="opt">(optional)</i></span><textarea name="msg" rows="3"></textarea></label>
       <div class="wide frow"><button class="btn hot" type="submit">Send booking request</button><a class="btn" href="presskit/Hypnoise-Press-Kit-2026.pdf" target="_blank" rel="noopener">Press kit (PDF) ↓</a></div>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="wide fnote" id="fnote" role="status">Or write directly to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.</p>
@@ -605,8 +611,9 @@ const W3F='';// Web3Forms access key for hypnoisesound@gmail.com; empty = FormSu
 $('#bform').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,f=new FormData(form),g=k=>(f.get(k)||'').toString().trim(),btn=form.querySelector('button[type=submit]'),note=$('#fnote');
   if(g('_honey'))return;
   btn.disabled=true;btn.textContent='Sending…';note.classList.remove('err');
-  const subj=`Booking request: ${g('act')} at ${g('event')}${g('date')?' · '+g('date'):''}`;
-  const fields={name:g('name'),email:g('email'),event:g('event'),place:g('place'),date:g('date')||'to be confirmed',act:g('act'),type:g('type'),audience:g('cap')||'-',message:g('msg')};
+  const acts=f.getAll('act').join(', ')||'Not sure yet';
+  const subj=`Booking request: ${acts} · ${g('place')}${g('date')?' · '+g('date'):''}`;
+  const fields={name:g('name'),email:g('email'),city:g('place'),date:g('date')||'to be confirmed',projects:acts,message:g('msg')||'-'};
   const mail='mailto:hypnoisesound@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(Object.entries(fields).map(([k,v])=>k==='message'?'\n'+v:`${k[0].toUpperCase()+k.slice(1)}: ${v}`).join('\n'));
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
   try{const r=W3F?await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F,subject:subj,from_name:'hypnoisesound.com',replyto:g('email'),...fields})})
