@@ -111,7 +111,17 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .listen a:hover{color:var(--ink);border-color:var(--gold)}
 .arrows{display:flex;gap:8px}
 .arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
-.arrows button:hover{border-color:var(--gold)}
+.arrows{align-items:center}
+.arrows button:hover:not(:disabled){border-color:var(--gold)}
+.arrows button:disabled{opacity:.3;cursor:default}
+.trhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+.trhead .sub2{margin:0}
+.hint{color:var(--mute);font-size:14px;margin-right:8px;white-space:nowrap}
+.hint i{display:inline-block;font-style:normal;color:var(--gold);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.trwrap{position:relative}
+.trwrap::after{content:"";position:absolute;top:0;right:0;bottom:10px;width:90px;pointer-events:none;background:linear-gradient(90deg,rgba(12,11,15,0),var(--bg));transition:opacity .3s}
+.trwrap.end::after{opacity:0}
 
 /* stages */
 .stages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -254,6 +264,16 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .book p{margin:18px auto 26px;color:var(--ink)}
 .book .row{justify-content:center}
 .mail{display:block;margin-top:16px;color:var(--mute);font-size:15px}
+.bform{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;text-align:left;padding:28px;border-radius:20px;background:rgba(20,18,26,.82);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.bform input,.bform select,.bform textarea{font:500 16px var(--f);color:var(--ink);background:rgba(12,11,15,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%;box-sizing:border-box;color-scheme:dark}
+.bform textarea{resize:vertical;min-height:110px}
+.bform input:focus,.bform select:focus,.bform textarea:focus{outline:none;border-color:var(--gold)}
+.bform .wide{grid-column:1/-1}
+.bform .frow{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.bform .fnote{color:var(--mute);font-size:14px;margin:0;text-align:left;max-width:none}
+.fnote a{color:var(--ink)}
+@media(max-width:640px){.bform{grid-template-columns:minmax(0,1fr);padding:20px}}
 footer{border-top:1px solid var(--line);padding:34px var(--gut) calc(34px + env(safe-area-inset-bottom,0px))}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 footer .soc{display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -262,7 +282,7 @@ footer .soc a:hover{color:var(--ink)}
 footer .lab{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
 footer .lab img{height:40px;width:auto;opacity:.8}
 .note{color:var(--mute);font-size:13px;margin-top:14px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bpm i{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bpm i,.hint i{animation:none}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -323,7 +343,7 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <p>Signed to Antu Records and Maharetta Records in 2010, Hypnoise started as a duo and is now Juan's solo mission. The first release, <b>L.S.D. (Logical Structures Database)</b>, topped the charts and got played everywhere. The remix EP <b>Retrospective</b>, with Sonic Species, Ital and Tron, reached the worldwide top 5, and the debut album <b>Dimensional Shifting</b> (Antu Records, 2014) went to number one on charts around the globe. In 2018 came the second album, <b>Dance Among the Spirits</b>, on Sacred Technology.</p>
       <p>Since then he has been riding the wave, traveling and rocking the most prestigious festivals and parties on the planet: <b>Ozora</b> (Hungary), <b>Boom</b> (Portugal), <b>Freqs of Nature</b> (Germany), <b>Shankra</b> (Switzerland), <b>Hadra</b> (France), <b>Respect</b> (Brazil), <b>Quantum Awakening</b> (USA), <b>Sunshine</b> (Japan), <b>Orin Aya</b> (Australia), <b>OverDrive</b> (Japan), <b>The Experience</b> (Thailand), <b>Sunburn</b> (India), <b>Ritual</b> (Mexico), <b>Indigo</b> (Egypt), <b>Rezonance</b> and <b>Origin</b> (South Africa)… and the list goes on.</p>
       <p>Maharetta Records, his own label and the first psytrance label in Spain, reached its 300th release in 2026 with <b>Hypnoise Re:coded</b>: twelve Hypnoise tracks rebuilt by Galactic Explorers, Amplify, West Galaxy and more.</p>
-      <p>One sound is never enough. With Amplify he is <b>Delysid</b>, a full on duo more than twenty years in the making that took the Ozora Main Stage in 2026. <b>Sorry 4 Tomorrow</b> is his psytech side, <b>StarSeed</b> the progressive one, <b>Chacruna</b> his bridge to Ital in Chile, and <b>Concha's Nest</b> the newest one, about to fly. Off stage, he builds the instruments he plays with: <b>HypnoPlugins</b>.</p>
+      <p>One sound is never enough. With Amplify he is <b>Delysid</b>, a full on duo more than twenty years in the making that took the Ozora Main Stage in 2026. <b>Sorry 4 Tomorrow</b> is his psytech project with Jaime Cámara, <b>StarSeed</b> the progressive one, <b>Chacruna</b> his bridge to Ital in Chile, and <b>Concha's Nest</b> the newest one, about to fly. Off stage, he builds the instruments he plays with: <b>HypnoPlugins</b>.</p>
       <div class="stats">
         <div><b>2010</b><span>First signing</span></div>
         <div><b>300</b><span>Maharetta releases</span></div>
@@ -337,7 +357,6 @@ footer .lab img{height:40px;width:auto;opacity:.8}
   <div class="in">
     <div class="head">
       <div><span class="kick">Discography</span><h2>Music</h2></div>
-      <div class="arrows"><button id="prev" aria-label="Previous release">←</button><button id="next" aria-label="Next release">→</button></div>
     </div>
     <div class="feature">
       <a href="https://maharettarecords.bandcamp.com/album/hypnoise-re-coded"><img src="img/cov/bp-hypnoise-recoded-big.jpg" alt="Cover of Hypnoise Re:coded"></a>
@@ -348,8 +367,11 @@ footer .lab img{height:40px;width:auto;opacity:.8}
         <div class="row"><a class="btn hot" href="https://maharettarecords.bandcamp.com/album/hypnoise-re-coded">Listen on Bandcamp ↗</a></div>
       </div>
     </div>
-    <h3 class="sub2">Releases <span style="opacity:.55;font-weight:400">· newest first, 2011–2026</span></h3>
-    <div class="track" id="track" tabindex="0" aria-label="Releases, newest first"></div>
+    <div class="trhead">
+      <h3 class="sub2">Releases <span style="opacity:.55;font-weight:400">· newest first, 2011–2026</span></h3>
+      <div class="arrows"><span class="hint" id="hint">Scroll sideways for more <i aria-hidden="true">→</i></span><button id="prev" aria-label="Previous releases" disabled>←</button><button id="next" aria-label="More releases">→</button></div>
+    </div>
+    <div class="trwrap" id="trwrap"><div class="track" id="track" tabindex="0" aria-label="Releases, newest first"></div></div>
     <p class="comps" id="comps"></p>
     <h3 class="sub2" style="margin-top:46px">Albums and EPs</h3>
     <div class="albums" id="albums"></div>
@@ -441,11 +463,19 @@ footer .lab img{height:40px;width:auto;opacity:.8}
     <span class="kick">Booking</span>
     <h2>Bring Hypnoise to your stage</h2>
     <p>Festival sets, club nights and extended journeys. Worldwide.</p>
-    <div class="row">
-      <a class="btn hot" href="mailto:hypnoisesound@gmail.com">Booking enquiry</a>
-      <a class="btn" href="#top">Press kit</a>
-    </div>
-    <span class="mail">hypnoisesound@gmail.com</span>
+    <form class="bform" id="bform">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Event or festival<input name="event" required></label>
+      <label>City and country<input name="place" required></label>
+      <label>Date<input name="date" type="date"></label>
+      <label>Act<select name="act"><option>Hypnoise</option><option>Delysid (with Amplify)</option><option>Sorry 4 Tomorrow</option><option>StarSeed</option><option>Chacruna</option><option>Not sure yet</option></select></label>
+      <label>Type of event<select name="type"><option>Festival</option><option>Club night</option><option>Private event</option><option>Other</option></select></label>
+      <label>Expected audience<input name="cap" inputmode="numeric" placeholder="e.g. 3000"></label>
+      <label class="wide">Message<textarea name="msg" rows="4" placeholder="Stage, set length, time slot, travel, anything we should know"></textarea></label>
+      <div class="wide frow"><button class="btn hot" type="submit">Send booking request</button><a class="btn" href="presskit/Hypnoise-Press-Kit-2026.pdf" target="_blank" rel="noopener">Press kit (PDF) ↓</a></div>
+      <p class="wide fnote" id="fnote">Opens your email app with everything filled in, ready to send to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -561,16 +591,23 @@ const geo=(c,seed,n)=>{
   for(let i=0;i<n*2;i++){const a=i*Math.PI/n+seed;s+=`<line x1="100" y1="100" x2="${(100+Math.cos(a)*92).toFixed(1)}" y2="${(100+Math.sin(a)*92).toFixed(1)}" stroke="${k}" stroke-opacity=".25"/>`}
   return s+`<circle cx="100" cy="100" r="7" fill="${k}"/></svg>`;
 };
-const step=d=>{const t=$('#track'),w=t.firstElementChild.getBoundingClientRect().width+18;t.scrollBy({left:d*w,behavior:'smooth'})};
+$('#bform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
+  const subj=`Booking request: ${g('act')} at ${g('event')}${g('date')?' · '+g('date'):''}`;
+  const body=[`Name: ${g('name')}`,`Email: ${g('email')}`,`Event: ${g('event')}`,`Place: ${g('place')}`,`Date: ${g('date')||'to be confirmed'}`,`Act: ${g('act')}`,`Type: ${g('type')}`,`Expected audience: ${g('cap')||'-'}`,'',g('msg')].join('\n');
+  location.href=`mailto:hypnoisesound@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  $('#fnote').innerHTML='Your email app should open now with the request ready. If nothing happens, write to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.'});
+const step=d=>{const t=$('#track'),w=t.firstElementChild.getBoundingClientRect().width+18,n=Math.max(1,Math.floor(t.clientWidth/w));t.scrollTo({left:Math.max(0,Math.min(t.scrollWidth-t.clientWidth,Math.round(t.scrollLeft/w+d*n)*w)),behavior:'smooth'})};
+const trState=()=>{const t=$('#track'),max=t.scrollWidth-t.clientWidth-4;$('#prev').disabled=t.scrollLeft<=4;$('#next').disabled=t.scrollLeft>=max;$('#trwrap').classList.toggle('end',t.scrollLeft>=max);if(t.scrollLeft>40)$('#hint').style.opacity='.45'};
+$('#track').addEventListener('scroll',trState,{passive:true});addEventListener('resize',trState);trState();
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#track').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
 const fest=[
-  {"n":"Ozora Festival","c":"Hungary","k":"Europe","p":[18.42,46.77],"y":"2026","d":"Main Stage, live with Amplify.","w":"Delysid","ph":["ig-18067769078130619.jpg"]},
+  {"n":"Ozora Festival","c":"Hungary","k":"Europe","p":[18.42,46.77],"y":"2026","d":"Main Stage, live with Amplify.","w":"Delysid","ph":["ig-18067769078130619.jpg","ig-17982340878025459.jpg","ig-18112509749513752.jpg"]},
   {"n":"Boom Festival","c":"Portugal","k":"Europe","p":[-7.22,39.93],"y":"2014 · 2018 · 2022","ph":["hypnoisegigs-2-2.jpg","hypnoisegigs-3.jpg","ig-17905370572205454.jpg","ig-17944943257091685.jpg","ig-17875208902261663.jpg","ig-17966902519045544.jpg","ig-17946751627080775.jpg","ig-17907816703215993.jpg","ig-17885740825255245.jpg","ig-17920361854328833.jpg","ig-18026422762391440.jpg","ig-17965446508718448.jpg","ig-18014063635426457.jpg","ig-17966670784743652.jpg","ig-18247937686104684.jpg","ig-17850951619260875.jpg","ig-17959768483036646.jpg","ig-17962367815004913.jpg","ig-17888315848242440.jpg","ig-17949289036179098.jpg","ig-17969850082724423.jpg"],"d":"Dance Temple, 2018."},
   {"n":"Freqs of Nature","c":"Germany","k":"Europe","p":[13.05,52.0],"y":"2012 · 2014 · 2015 · 2016","d":"At the old airfield near Berlin.","fl":["20120704fullmoonfestivalpresentsfreqsofnaturejuly.jpg","20140703freqsofnaturefestival-20131223214316.jpg","20160707-freqs-of-nature-festival-2016-20160224215514.jpg"],"ph":["hypnoisegigs-3-2.jpg"]},
   {"n":"Shankra","c":"Switzerland","k":"Europe","p":[9.19,46.31],"y":"2017 · 2018 · 2019 · 2023","img":"h5","fl":["20170712-shankra-festival-2017-20161125124940.jpg","20180710-shankra-festival-2018-20180113065855.jpg","20190717-shankra-festival-2019-20181219171826.jpg"],"ph":["ig-17888700418212031.jpg","ig-17859311269267659.jpg","ig-17930527810162150.jpg","ig-17952950353074125.jpg","ig-18229886077173335.jpg","ig-17881110022002503.jpg","ig-17898088450220317.jpg","ig-17842148158543216.jpg","ig-18221538349242741.jpg"]},
-  {"n":"Own Spirit","c":"Spain","k":"Europe","p":[0.56,41.92],"y":"2015 · 2019 · 2022 · 2023 · 2024 · 2025 · 2026","d":"Hypnoise since 2015; Delysid in 2025 and 2026, and the Sorry 4 Tomorrow debut in 2026.","fl":["20150402-own-spirit-festival-20141105203614.jpg","20220714-own-spirit-festival-2022-20211018233541.jpg","20230906-own-spirit-festival-2023-20230207130637.jpg","20231215-own-spirit-festival-2024-20231206160918.jpg","20250903-own-spirit-festival-2025-10th-anniversary-202412021.jpg","20260902_own-spirit-festival-2026.jpg"],"ph":["hypnoisegigs-11.jpg","ig-17885043934381291.jpg","ig-18240767410287886.jpg","ig-18025531253145085.jpg","ig-18042980984053037.jpg","ig-17860777455183910.jpg","ig-18038002550486658.jpg","ig-18026308793368894.jpg","ig-18282629140228668.jpg","ig-17918416821169382.jpg","ig-17846113718712711.jpg","ig-17860439543730726.jpg","ig-17989142303016192.jpg","ig-18386062591042465.jpg","ig-18059981114080499.jpg","ig-18103460384224797.jpg","ig-18108423665170668.jpg"]},
+  {"n":"Own Spirit","c":"Spain","k":"Europe","p":[0.56,41.92],"y":"2015 · 2019 · 2022 · 2023 · 2024 · 2025 · 2026","d":"Hypnoise since 2015; Delysid in 2025 and 2026, and the Sorry 4 Tomorrow debut in 2026.","fl":["20150402-own-spirit-festival-20141105203614.jpg","20220714-own-spirit-festival-2022-20211018233541.jpg","20230906-own-spirit-festival-2023-20230207130637.jpg","20231215-own-spirit-festival-2024-20231206160918.jpg","20250903-own-spirit-festival-2025-10th-anniversary-202412021.jpg","20260902_own-spirit-festival-2026.jpg"],"ph":["ig-os26-1.jpg","ig-os26-2.jpg","ig-os26-3.jpg","hypnoisegigs-11.jpg","ig-17885043934381291.jpg","ig-18240767410287886.jpg","ig-18025531253145085.jpg","ig-18042980984053037.jpg","ig-17860777455183910.jpg","ig-18038002550486658.jpg","ig-18026308793368894.jpg","ig-18282629140228668.jpg","ig-17918416821169382.jpg","ig-17846113718712711.jpg","ig-17860439543730726.jpg","ig-17989142303016192.jpg","ig-18386062591042465.jpg","ig-18059981114080499.jpg","ig-18103460384224797.jpg","ig-18108423665170668.jpg"]},
   {"n":"Transition","c":"Spain","k":"Europe","p":[-6.5,37.1],"y":"2011 · 2012 · 2022","d":"In Doñana, Andalusia.","fl":["20110414transitionfestival.jpg","20120405transitionfestival.jpg","20220510-transition-festival-2022-20220223104140.jpg"],"ph":["ig-17934210284048573.jpg","ig-17845089332775955.jpg","ig-17915544989518845.jpg"]},
   {"n":"Odyssee","c":"Germany","k":"Europe","p":[13.4,52.52],"y":"NYE 2015 · NYE 2017","d":"Berlin's New Year's Eve festival.","fl":["20151231-odyssee-2016-berlins-new-years-eve-psychedelic-musi.jpg","20171231-odyssee-2018-berlins-new-years-eve-psychedelic-musi.jpg"],"ph":["ig-17917195450054786.jpg","ig-17973601504031597.jpg"]},
   {"n":"Solar United Natives","c":"Hungary","k":"Europe","p":[19.2,47.75],"y":"2015 · 2016","fl":["20150719-solar-united-natives-sun-gathering-2015-20150325164.jpg","20160718-solarunitednatives-festival-2016-20160419141351.jpg"],"ph":["sunfestival2015.jpg"]},
@@ -737,11 +774,17 @@ const pics=[
 ["img/h4.jpg",1600,800,-1,"Hypnoise","Origin, South Africa",""],
 ["img/h8.jpg",1600,1066,-1,"Hypnoise","City stage",""],
 ["img/h1.jpg",1600,1018,-1,"Hypnoise","Off stage",""],
-["img/gig/ig-18071453840165083.jpg",560,315,65,"Symbiosis by Nataraja","Paris, France · 2026",""],
+["img/gig/ig-os26-1.jpg",448,597,4,"Sorry 4 Tomorrow debut · Own Spirit","Spain · 2026",""],
+["img/gig/ig-os26-2.jpg",448,597,4,"Sorry 4 Tomorrow debut · Own Spirit","Spain · 2026",""],
+["img/gig/ig-os26-3.jpg",448,597,4,"Own Spirit","Spain · 2026",""],
+["img/gig/ig-17982340878025459.jpg",448,796,0,"Ozora Festival","Hungary · 2026",""],
+["img/gig/ig-18112509749513752.jpg",448,646,0,"Ozora Festival","Hungary · 2026",""],
+["img/gig/ig-18092494628320057.jpg",560,315,64,"Symbiosis by Nataraja","Paris, France · 2026",""],
+["img/gig/ig-18071453840165083.jpg",560,315,64,"Symbiosis by Nataraja","Paris, France · 2026",""],
 ["img/gig/ig-17918416821169382.jpg",560,418,4,"Own Spirit","Spain · 2025",""],
-["img/gig/ig-18098044306466540.jpg",560,315,108,"Time and Space","Adventureland, Nosegawa, Nara, Japan · 2024",""],
-["img/gig/ig-18050298970979165.jpg",560,315,108,"Time and Space","Adventureland, Nosegawa, Nara, Japan · 2024",""],
-["img/gig/ig-17877242838194447.jpg",560,315,108,"Time and Space","Adventureland, Nosegawa, Nara, Japan · 2024",""],
+["img/gig/ig-18098044306466540.jpg",560,315,107,"Time and Space","Adventureland, Nosegawa, Nara, Japan · 2024",""],
+["img/gig/ig-18050298970979165.jpg",560,315,107,"Time and Space","Adventureland, Nosegawa, Nara, Japan · 2024",""],
+["img/gig/ig-17877242838194447.jpg",560,315,107,"Time and Space","Adventureland, Nosegawa, Nara, Japan · 2024",""],
 ["img/gig/ig-18240767410287886.jpg",448,560,4,"Own Spirit","Spain · 2024",""],
 ["img/gig/ig-18025531253145085.jpg",448,560,4,"Own Spirit","Spain · 2024",""],
 ["img/gig/ig-18042980984053037.jpg",448,560,4,"Own Spirit","Spain · 2024",""],
@@ -749,7 +792,7 @@ const pics=[
 ["img/gig/ig-18038002550486658.jpg",448,560,4,"Own Spirit","Spain · 2024",""],
 ["img/gig/ig-18026308793368894.jpg",448,560,4,"Own Spirit","Spain · 2024",""],
 ["img/gig/ig-18282629140228668.jpg",448,560,4,"Own Spirit","Spain · 2024",""],
-["img/gig/ig-18253460065254525.jpg",560,315,161,"Secret Dimension","Gothenburg, Sweden · 2024",""],
+["img/gig/ig-18253460065254525.jpg",560,315,160,"Secret Dimension","Gothenburg, Sweden · 2024",""],
 ["img/gig/ig-18229886077173335.jpg",560,428,3,"Shankra","Switzerland · 2023",""],
 ["img/gig/ig-17959406072400775.jpg",560,493,24,"Outdoor Selection","Switzerland · 2023",""],
 ["img/gig/ig-17980991825496266.jpg",560,494,24,"Outdoor Selection","Switzerland · 2023",""],
@@ -758,17 +801,17 @@ const pics=[
 ["img/gig/ig-17970938870012740.jpg",560,421,-1,"On the road","2023",""],
 ["img/gig/ig-17936385533467577.jpg",560,420,-1,"On the road","2023",""],
 ["img/gig/ig-17938082378450000.jpg",560,421,-1,"On the road","2023",""],
-["img/gig/ig-17918868632534737.jpg",560,315,157,"Fraktal Projection","Paris, France · 2022",""],
-["img/gig/ig-17977304827857144.jpg",560,315,157,"Fraktal Projection","Paris, France · 2022",""],
-["img/gig/ig-17907286556635054.jpg",560,448,155,"Universo Paralello Teaser","Own Spirit land, Baldellou, Spain · 2022",""],
-["img/gig/ig-17952468779120457.jpg",560,448,155,"Universo Paralello Teaser","Own Spirit land, Baldellou, Spain · 2022",""],
-["img/gig/ig-18024228850415210.jpg",560,315,32,"Orin Aya","Home Rule Rainforest Lodge, Rossville, Australia · 2022",""],
+["img/gig/ig-17918868632534737.jpg",560,315,156,"Fraktal Projection","Paris, France · 2022",""],
+["img/gig/ig-17977304827857144.jpg",560,315,156,"Fraktal Projection","Paris, France · 2022",""],
+["img/gig/ig-17907286556635054.jpg",560,448,154,"Universo Paralello Teaser","Own Spirit land, Baldellou, Spain · 2022",""],
+["img/gig/ig-17952468779120457.jpg",560,448,154,"Universo Paralello Teaser","Own Spirit land, Baldellou, Spain · 2022",""],
+["img/gig/ig-18024228850415210.jpg",560,315,31,"Orin Aya","Home Rule Rainforest Lodge, Rossville, Australia · 2022",""],
 ["img/gig/ig-17916943499600398.jpg",448,560,10,"Hadra Trance Festival","France · 2022",""],
-["img/gig/ig-17982055048592485.jpg",560,373,156,"Boomtown · Chapter One","Winchester, UK · 2022",""],
-["img/gig/ig-17952523535039137.jpg",560,374,156,"Boomtown · Chapter One","Winchester, UK · 2022",""],
-["img/gig/ig-18312471601023326.jpg",560,374,156,"Boomtown · Chapter One","Winchester, UK · 2022",""],
-["img/gig/ig-17944982690295866.jpg",560,374,156,"Boomtown · Chapter One","Winchester, UK · 2022",""],
-["img/gig/ig-17903531174555591.jpg",560,373,156,"Boomtown · Chapter One","Winchester, UK · 2022",""],
+["img/gig/ig-17982055048592485.jpg",560,373,155,"Boomtown · Chapter One","Winchester, UK · 2022",""],
+["img/gig/ig-17952523535039137.jpg",560,374,155,"Boomtown · Chapter One","Winchester, UK · 2022",""],
+["img/gig/ig-18312471601023326.jpg",560,374,155,"Boomtown · Chapter One","Winchester, UK · 2022",""],
+["img/gig/ig-17944982690295866.jpg",560,374,155,"Boomtown · Chapter One","Winchester, UK · 2022",""],
+["img/gig/ig-17903531174555591.jpg",560,373,155,"Boomtown · Chapter One","Winchester, UK · 2022",""],
 ["img/gig/ig-17965446508718448.jpg",449,560,1,"Boom Festival","Portugal · 2022",""],
 ["img/gig/ig-18014063635426457.jpg",449,560,1,"Boom Festival","Portugal · 2022",""],
 ["img/gig/ig-17966670784743652.jpg",449,560,1,"Boom Festival","Portugal · 2022",""],
@@ -777,60 +820,60 @@ const pics=[
 ["img/gig/ig-17845089332775955.jpg",448,560,5,"Transition","Spain · 2022",""],
 ["img/gig/ig-17915544989518845.jpg",449,560,5,"Transition","Spain · 2022",""],
 ["img/gig/ig-17934210284048573.jpg",560,420,5,"Transition","Spain · 2022",""],
-["img/gig/ig-18189648568199803.jpg",449,560,151,"Kaban · El Valle de Quetzalcóatl","Mexico City, Mexico · 2022",""],
-["img/gig/ig-17970376216505304.jpg",449,560,151,"Kaban · El Valle de Quetzalcóatl","Mexico City, Mexico · 2022",""],
-["img/gig/ig-17945655094589853.jpg",560,560,89,"Pselket B'Day","Switzerland · 2021",""],
-["img/gig/ig-17915299736025817.jpg",560,560,89,"Pselket B'Day","Switzerland · 2021",""],
-["img/gig/ig-17930524840800396.jpg",560,560,89,"Pselket B'Day","Switzerland · 2021",""],
-["img/gig/ig-17866341035570146.jpg",560,560,94,"Flow","Vienna, Austria · 2021","christopherkropat"],
-["img/gig/ig-17864810627573172.jpg",560,560,94,"Flow","Vienna, Austria · 2021","christopherkropat"],
-["img/gig/ig-17909370736962934.jpg",560,560,94,"Flow","Vienna, Austria · 2021",""],
-["img/gig/ig-17921591614891078.jpg",560,373,131,"Shiva Valley","Anjuna, Goa, India",""],
-["img/gig/ig-17937975709587150.jpg",560,560,94,"Flow","Vienna, Austria · 2018","Sebastian Meinke"],
-["img/gig/ig-17846937925988877.jpg",560,560,146,"3rd Eye Events","Kitty Su, Mumbai, India · 2020",""],
-["img/gig/ig-17858531860805400.jpg",560,558,147,"Highway Music Festival 2.0","Highway Haveli, Siliguri, India · 2020",""],
-["img/gig/ig-18024873466233502.jpg",560,420,145,"Spirit World · Chapter II","N201, Aalsmeer, Netherlands · 2019",""],
-["img/gig/ig-18106059637003396.jpg",560,420,145,"Spirit World · Chapter II","N201, Aalsmeer, Netherlands · 2019",""],
-["img/gig/ig-17858058943538460.jpg",560,373,142,"The Other Side Festival","León, Guanajuato, Mexico · 2019",""],
-["img/gig/ig-18067199992180224.jpg",560,560,143,"Goa Sessions #4","Fresco del Árbol, Guadalajara, Mexico · 2019",""],
-["img/gig/ig-17852386987579528.jpg",560,560,143,"Goa Sessions #4","Fresco del Árbol, Guadalajara, Mexico · 2019",""],
+["img/gig/ig-18189648568199803.jpg",449,560,150,"Kaban · El Valle de Quetzalcóatl","Mexico City, Mexico · 2022",""],
+["img/gig/ig-17970376216505304.jpg",449,560,150,"Kaban · El Valle de Quetzalcóatl","Mexico City, Mexico · 2022",""],
+["img/gig/ig-17945655094589853.jpg",560,560,88,"Pselket B'Day","Switzerland · 2021",""],
+["img/gig/ig-17915299736025817.jpg",560,560,88,"Pselket B'Day","Switzerland · 2021",""],
+["img/gig/ig-17930524840800396.jpg",560,560,88,"Pselket B'Day","Switzerland · 2021",""],
+["img/gig/ig-17866341035570146.jpg",560,560,93,"Flow","Vienna, Austria · 2021","christopherkropat"],
+["img/gig/ig-17864810627573172.jpg",560,560,93,"Flow","Vienna, Austria · 2021","christopherkropat"],
+["img/gig/ig-17909370736962934.jpg",560,560,93,"Flow","Vienna, Austria · 2021",""],
+["img/gig/ig-17921591614891078.jpg",560,373,130,"Shiva Valley","Anjuna, Goa, India",""],
+["img/gig/ig-17937975709587150.jpg",560,560,93,"Flow","Vienna, Austria · 2018","Sebastian Meinke"],
+["img/gig/ig-17846937925988877.jpg",560,560,145,"3rd Eye Events","Kitty Su, Mumbai, India · 2020",""],
+["img/gig/ig-17858531860805400.jpg",560,558,146,"Highway Music Festival 2.0","Highway Haveli, Siliguri, India · 2020",""],
+["img/gig/ig-18024873466233502.jpg",560,420,144,"Spirit World · Chapter II","N201, Aalsmeer, Netherlands · 2019",""],
+["img/gig/ig-18106059637003396.jpg",560,420,144,"Spirit World · Chapter II","N201, Aalsmeer, Netherlands · 2019",""],
+["img/gig/ig-17858058943538460.jpg",560,373,141,"The Other Side Festival","León, Guanajuato, Mexico · 2019",""],
+["img/gig/ig-18067199992180224.jpg",560,560,142,"Goa Sessions #4","Fresco del Árbol, Guadalajara, Mexico · 2019",""],
+["img/gig/ig-17852386987579528.jpg",560,560,142,"Goa Sessions #4","Fresco del Árbol, Guadalajara, Mexico · 2019",""],
 ["img/gig/ig-18063337540149141.jpg",560,358,9,"7 Chakras","Italy · 2019","andresigabarbieri"],
 ["img/gig/ig-17929499071308419.jpg",560,358,9,"7 Chakras","Italy · 2019","andresigabarbieri"],
 ["img/gig/ig-17869884199462594.jpg",560,360,9,"7 Chakras","Italy · 2019","andresigabarbieri"],
 ["img/gig/ig-17869339930464844.jpg",560,360,9,"7 Chakras","Italy · 2019","andresigabarbieri"],
 ["img/gig/ig-17891669044382185.jpg",449,560,9,"7 Chakras","Italy · 2019",""],
-["img/gig/ig-17918738737443359.jpg",560,560,142,"The Other Side Festival","León, Guanajuato, Mexico · 2019",""],
+["img/gig/ig-17918738737443359.jpg",560,560,141,"The Other Side Festival","León, Guanajuato, Mexico · 2019",""],
 ["img/gig/ig-17885043934381291.jpg",560,375,4,"Own Spirit","Spain · 2019",""],
-["img/gig/ig-18083146912030648.jpg",560,559,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-18053226115138103.jpg",560,560,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-17958406492286248.jpg",560,559,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-17897569960346369.jpg",560,559,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-17970218455277933.jpg",560,560,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-18082519495026278.jpg",560,559,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-17898902452327802.jpg",560,420,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-18050955025093120.jpg",560,420,138,"Trancedencya","Curitiba, Brazil · 2019",""],
-["img/gig/ig-18076453438017973.jpg",560,560,136,"Solstitium Fest","Estonia · 2019",""],
-["img/gig/ig-17859166129434807.jpg",560,560,136,"Solstitium Fest","Estonia · 2019",""],
+["img/gig/ig-18083146912030648.jpg",560,559,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-18053226115138103.jpg",560,560,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-17958406492286248.jpg",560,559,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-17897569960346369.jpg",560,559,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-17970218455277933.jpg",560,560,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-18082519495026278.jpg",560,559,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-17898902452327802.jpg",560,420,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-18050955025093120.jpg",560,420,137,"Trancedencya","Curitiba, Brazil · 2019",""],
+["img/gig/ig-18076453438017973.jpg",560,560,135,"Solstitium Fest","Estonia · 2019",""],
+["img/gig/ig-17859166129434807.jpg",560,560,135,"Solstitium Fest","Estonia · 2019",""],
 ["img/gig/ig-18073846222037203.jpg",560,560,19,"Huéznar Festival","Spain · 2019",""],
 ["img/gig/ig-17847229483466472.jpg",560,560,19,"Huéznar Festival","Spain · 2019",""],
 ["img/gig/ig-17871791377384557.jpg",560,560,19,"Huéznar Festival","Spain · 2019",""],
-["img/gig/ig-18062817292002035.jpg",560,560,133,"Serenity Gathering","Northern California, USA · 2019",""],
-["img/gig/ig-17937802093287203.jpg",560,560,133,"Serenity Gathering","Northern California, USA · 2019",""],
-["img/gig/ig-17878814680337643.jpg",560,560,132,"Ergot Gathering","Victoria, Australia · 2019",""],
-["img/gig/ig-18029039941185552.jpg",560,560,132,"Ergot Gathering","Victoria, Australia · 2019",""],
-["img/gig/ig-17953010119265901.jpg",560,560,128,"Hilltop","Vagator, Goa, India · 2019",""],
-["img/gig/ig-17977141030232051.jpg",560,560,128,"Hilltop","Vagator, Goa, India · 2019",""],
-["img/gig/ig-18054417310045176.jpg",560,560,128,"Hilltop","Vagator, Goa, India · 2019",""],
-["img/gig/ig-17944650322275431.jpg",560,560,128,"Hilltop","Vagator, Goa, India · 2019",""],
-["img/gig/ig-18021538147151156.jpg",560,560,128,"Hilltop","Vagator, Goa, India · 2019",""],
-["img/gig/ig-17847358540395429.jpg",560,374,131,"Shiva Valley","Anjuna, Goa, India · 2019",""],
-["img/gig/ig-17957070280257291.jpg",560,374,131,"Shiva Valley","Anjuna, Goa, India · 2019",""],
-["img/gig/ig-18051585172000322.jpg",560,374,131,"Shiva Valley","Anjuna, Goa, India · 2019",""],
-["img/gig/ig-17942679295279656.jpg",560,374,131,"Shiva Valley","Anjuna, Goa, India · 2019",""],
-["img/gig/ig-18051468520030341.jpg",560,374,131,"Shiva Valley","Anjuna, Goa, India · 2019",""],
-["img/gig/ig-18021254536086091.jpg",560,419,130,"Planet Shroom","Bristol, UK · 2019",""],
-["img/gig/ig-17930756101265537.jpg",540,540,128,"Hilltop","Vagator, Goa, India · 2019",""],
-["img/gig/ig-17890192405294711.jpg",560,560,94,"Flow","Vienna, Austria · 2019","Sebastian Meinke"],
+["img/gig/ig-18062817292002035.jpg",560,560,132,"Serenity Gathering","Northern California, USA · 2019",""],
+["img/gig/ig-17937802093287203.jpg",560,560,132,"Serenity Gathering","Northern California, USA · 2019",""],
+["img/gig/ig-17878814680337643.jpg",560,560,131,"Ergot Gathering","Victoria, Australia · 2019",""],
+["img/gig/ig-18029039941185552.jpg",560,560,131,"Ergot Gathering","Victoria, Australia · 2019",""],
+["img/gig/ig-17953010119265901.jpg",560,560,127,"Hilltop","Vagator, Goa, India · 2019",""],
+["img/gig/ig-17977141030232051.jpg",560,560,127,"Hilltop","Vagator, Goa, India · 2019",""],
+["img/gig/ig-18054417310045176.jpg",560,560,127,"Hilltop","Vagator, Goa, India · 2019",""],
+["img/gig/ig-17944650322275431.jpg",560,560,127,"Hilltop","Vagator, Goa, India · 2019",""],
+["img/gig/ig-18021538147151156.jpg",560,560,127,"Hilltop","Vagator, Goa, India · 2019",""],
+["img/gig/ig-17847358540395429.jpg",560,374,130,"Shiva Valley","Anjuna, Goa, India · 2019",""],
+["img/gig/ig-17957070280257291.jpg",560,374,130,"Shiva Valley","Anjuna, Goa, India · 2019",""],
+["img/gig/ig-18051585172000322.jpg",560,374,130,"Shiva Valley","Anjuna, Goa, India · 2019",""],
+["img/gig/ig-17942679295279656.jpg",560,374,130,"Shiva Valley","Anjuna, Goa, India · 2019",""],
+["img/gig/ig-18051468520030341.jpg",560,374,130,"Shiva Valley","Anjuna, Goa, India · 2019",""],
+["img/gig/ig-18021254536086091.jpg",560,419,129,"Planet Shroom","Bristol, UK · 2019",""],
+["img/gig/ig-17930756101265537.jpg",540,540,127,"Hilltop","Vagator, Goa, India · 2019",""],
+["img/gig/ig-17890192405294711.jpg",560,560,93,"Flow","Vienna, Austria · 2019","Sebastian Meinke"],
 ["img/gig/ig-18091649320098948.jpg",560,356,-1,"Portrait","Galicia, Spain · 2019","andresigabarbieri"],
 ["img/gig/ig-17864058232553795.jpg",560,357,-1,"Portrait","Galicia, Spain · 2019","andresigabarbieri"],
 ["img/gig/ig-17875904755480354.jpg",560,357,-1,"Portrait","Galicia, Spain · 2019","andresigabarbieri"],
@@ -846,23 +889,23 @@ const pics=[
 ["img/gig/ig-17930527810162150.jpg",560,560,3,"Shankra","Switzerland · 2018",""],
 ["img/gig/ig-17952950353074125.jpg",560,560,3,"Shankra","Switzerland · 2018",""],
 ["img/gig/ig-17859311269267659.jpg",560,560,3,"Shankra","Switzerland · 2018",""],
-["img/gig/ig-17942406967106460.jpg",560,560,93,"Magic Castle","Mesocco, Switzerland · 2018",""],
+["img/gig/ig-17942406967106460.jpg",560,560,92,"Magic Castle","Mesocco, Switzerland · 2018",""],
 ["img/gig/ig-17888700418212031.jpg",560,419,3,"Shankra","Switzerland · 2018",""],
-["img/gig/ig-17933482960117433.jpg",560,560,124,"Kzat LaNeshama · Shavuot Rave","Beach party, Israel · 2018",""],
-["img/gig/ig-17933245114115001.jpg",560,385,122,"Carnivaland by Space Music Drops","Portugal · 2018",""],
-["img/gig/ig-17892209182307467.jpg",560,374,120,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2018",""],
-["img/gig/ig-18050134777021262.jpg",560,374,120,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2018",""],
-["img/gig/ig-18034091518109197.jpg",560,374,120,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2018",""],
+["img/gig/ig-17933482960117433.jpg",560,560,123,"Kzat LaNeshama · Shavuot Rave","Beach party, Israel · 2018",""],
+["img/gig/ig-17933245114115001.jpg",560,385,121,"Carnivaland by Space Music Drops","Portugal · 2018",""],
+["img/gig/ig-17892209182307467.jpg",560,374,119,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2018",""],
+["img/gig/ig-18050134777021262.jpg",560,374,119,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2018",""],
+["img/gig/ig-18034091518109197.jpg",560,374,119,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2018",""],
 ["img/gig/ig-17907903436301071.jpg",560,560,30,"The Experience","Koh Tao, Thailand · NYE 2018","andresigabarbieri"],
-["img/gig/ig-17918858668060192.jpg",560,419,66,"Psymind","Marseille, France · 2018",""],
+["img/gig/ig-17918858668060192.jpg",560,419,65,"Psymind","Marseille, France · 2018",""],
 ["img/gig/ig-17917195450054786.jpg",560,560,6,"Odyssee","Germany · 2018",""],
-["img/gig/ig-17912714293017490.jpg",560,315,83,"Maharetta Records Label Party","Turin, Italy · 2017",""],
-["img/gig/ig-17910786502024346.jpg",560,330,34,"Ritual Festival","Mexico · 2017",""],
-["img/gig/ig-17910236587056961.jpg",560,560,120,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2017",""],
+["img/gig/ig-17912714293017490.jpg",560,315,82,"Maharetta Records Label Party","Turin, Italy · 2017",""],
+["img/gig/ig-17910786502024346.jpg",560,330,33,"Ritual Festival","Mexico · 2017",""],
+["img/gig/ig-17910236587056961.jpg",560,560,119,"Imaginaria Festival","Valle Elfica, Sambuca Pistoiese, Italy · 2017",""],
 ["img/gig/ig-17973601504031597.jpg",560,560,6,"Odyssee","Germany · NYE 2017","johankvint"],
-["img/gig/ig-17892521569058313.jpg",560,560,119,"Freedom Festival","Portugal · 2017",""],
+["img/gig/ig-17892521569058313.jpg",560,560,118,"Freedom Festival","Portugal · 2017",""],
 ["img/gig/ig-17851117924271500.jpg",560,467,16,"Waldfrieden Wonderland","Germany · 2017",""],
-["img/gig/ig-17862584860095770.jpg",560,559,115,"Blue Frog","Lower Parel, Mumbai, India · 2017",""],
+["img/gig/ig-17862584860095770.jpg",560,559,114,"Blue Frog","Lower Parel, Mumbai, India · 2017",""],
 ["img/gig/ig-17885740825255245.jpg",560,560,1,"Boom Festival","Portugal · 2004",""]];
 const thumb=f=>f.includes('/gig/ig-')?f.replace('/gig/','/gig/t/'):f;
 const pyear=p=>(p[5].match(/(\d{4})$/)||[])[1]||'';
@@ -899,8 +942,11 @@ const proj=[
    tr:"",l:[["Request the preview","mailto:hypnoisesound@gmail.com?subject=Concha's%20Nest%20preview"]],e:"",ph:"Private preview for labels: hypnoisesound@gmail.com"},
   {n:"StarSeed",t:"Progressive psytrance",c:[242,193,78],k:8,
    p:"The progressive side of the sound: deep, rolling and melodic, built for sunrise and sunset sets.",
-   tr:"",l:[["SoundCloud","https://soundcloud.com/hypnoisesound"]],e:"https://soundcloud.com/hypnoisesound"},
-  {n:"Sorry 4 Tomorrow",t:"Psytech",c:[180,120,230],k:5,p:"The psytech side of Hypnoise: tight, driving and darker, made for the night.",tr:"",l:[],e:""},
+   tr:"",l:[["StarSeed on SoundCloud","https://soundcloud.com/hypnoisesound/sets/starseed-releases"]],e:"https://soundcloud.com/hypnoisesound/sets/starseed-releases"},
+  {n:"Sorry 4 Tomorrow",t:"Psytech · with Jaime Cámara",c:[180,120,230],k:5,
+   p:"A psytech project by Juan Fontoira and Jaime Cámara, former member of Hypnoise. Together they explore a darker, more forward-thinking side of psychedelic electronic music, where techno-driven energy meets deep psychedelic sound design: powerful grooves, raw atmospheres and hypnotic, stripped-down structures for intense late-night dancefloors. Debuted live at Own Spirit Festival 2026.",
+   tr:"Rave Culture · Echoes of Tomorrow · Illusions · Very Locos · Sexalot",
+   l:[["SoundCloud","https://soundcloud.com/sorry4tomorrow"]],e:"https://soundcloud.com/sorry4tomorrow"},
   {n:"Chacruna",t:"Psytrance · with Ital (Chile)",c:[255,140,90],k:9,
    p:"A collaboration between Hypnoise from Spain and Ital from Chile, two friends of the Maharetta family who already met on the Retrospective remix EP.",
    tr:"Huebiando · Wenaty · Pirates of Impermanence · Sacred Chants · Codes of Creation",
