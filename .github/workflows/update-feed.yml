@@ -1,0 +1,28 @@
+name: Update releases and videos
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/update_feed.py
+      - name: Commit if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A data img/cov/auto img/live
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "hypnoise-feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Auto-update latest releases and videos [skip netlify]"
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
