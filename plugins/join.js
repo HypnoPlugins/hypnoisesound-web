@@ -1,7 +1,7 @@
 // HypnoPlugins mailing list: every <form class="join"> adds the email to the list.
 // KIT_FORM: the id of the Kit (kit.com) form. Until it is set, signups are emailed to hypnoisesound@gmail.com.
 (() => {
-  const KIT_FORM = '';
+  const KIT_FORM = '10336469';
   const css = `.join{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .join input[type=email]{flex:1 1 220px;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(12,11,15,.7);color:var(--ink);font:500 16px var(--f)}
 .join input[type=email]:focus{outline:none;border-color:var(--acc,var(--gold))}
