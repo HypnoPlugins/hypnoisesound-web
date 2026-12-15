@@ -1,16 +1,6 @@
 {
  "releases": [
   {
-   "id": "1129288121",
-   "title": "Hypnoise Re:coded",
-   "by": "Hypnoise",
-   "label": "Maharetta",
-   "date": "2026-11-20",
-   "type": "album",
-   "link": "https://maharettarecords.bandcamp.com/album/hypnoise-re-coded",
-   "cover": "img/cov/auto/1129288121.jpg"
-  },
-  {
    "id": "1060958432",
    "title": "High on Acid",
    "by": "Delysid, Amplify (MX) & Hypnoise",
@@ -122,11 +112,6 @@
   }
  ],
  "videos": [
-  {
-   "id": "7dw1r-O-tZ8",
-   "title": "Hypnoise Winter Mix 2021",
-   "date": "2021-11-29"
-  },
   {
    "id": "_XpRp_kMaqc",
    "title": "Hypnoise & Pogo - Three Benevolent Aliens",
