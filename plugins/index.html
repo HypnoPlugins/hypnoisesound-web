@@ -129,7 +129,8 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
 .offer{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .offer .tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(138,127,208,.16);color:var(--acc)}
 .offer p{color:var(--mute);margin:0}
-.offer .btn{align-self:flex-start;margin-top:auto}
+.offer .btn{align-self:flex-start}
+.offer .join,.offer .joined{margin-top:auto}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:34px}
 .why div{border-top:2px solid var(--acc2);padding-top:16px}
 .why p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
@@ -189,8 +190,8 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
     <span class="kick">Offers &amp; bundles</span>
     <h2>Better together</h2>
     <div class="offers">
-      <div class="offer"><span class="tag">Launch</span><h3>Launch offer</h3><p>HypnoGroove opens with a launch price for the first producers, and a free trial so you can try it on your own tracks first.</p><a class="btn hot" href="mailto:hypnoisesound@gmail.com?subject=HypnoPlugins%20launch">Get notified</a></div>
-      <div class="offer"><span class="tag">Bundles</span><h3>The full lab</h3><p>When the next instruments and sound packs arrive, they will come together in bundles for less than buying them one by one.</p><a class="btn" href="mailto:hypnoisesound@gmail.com?subject=HypnoPlugins%20bundles">Tell me first</a></div>
+      <div class="offer"><span class="tag">Launch</span><h3>Launch offer</h3><p>HypnoGroove opens with a launch price for the first producers, and a free trial so you can try it on your own tracks first.</p><form class="join" data-interest="HypnoGroove launch offer"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn hot" type="submit">Notify me</button></form></div>
+      <div class="offer"><span class="tag">Bundles</span><h3>The full lab</h3><p>When the next instruments and sound packs arrive, they will come together in bundles for less than buying them one by one.</p><form class="join" data-interest="Bundles"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Tell me first</button></form></div>
       <div class="offer"><span class="tag">Account</span><h3>One place for everything</h3><p>Licences, downloads, updates and invoices in your account, with secure checkout. Opens with the launch.</p></div>
     </div>
   </div>
@@ -215,5 +216,6 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
     <span><a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a></span>
   </div>
 </footer>
+<script src="/plugins/join.js" defer></script>
 </body>
 </html>
