@@ -550,6 +550,11 @@ const geo=(c,seed,n)=>{
   return s+`<circle cx="100" cy="100" r="7" fill="${k}"/></svg>`;
 };
 const W3F='';// Web3Forms access key for hypnoisesound@gmail.com; empty = FormSubmit
+// Internal links: follow the target while images and sections above it load, so the jump never lands short
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const id=decodeURIComponent(a.getAttribute('href').slice(1)),el=id&&document.getElementById(id);if(!el)return;
+  e.preventDefault();history.pushState(null,'','#'+id);const slow=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();let calm=0;
+  const step=()=>{const d=el.getBoundingClientRect().top-72,mv=slow&&Math.abs(d)>2?d*.22:d;scrollBy({top:mv,behavior:'instant'});
+    calm=Math.abs(d)<3?calm+1:0;if(calm<20&&performance.now()-t0<4000)requestAnimationFrame(step)};requestAnimationFrame(step)});
 $('#bform').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,f=new FormData(form),g=k=>(f.get(k)||'').toString().trim(),btn=form.querySelector('button[type=submit]'),note=$('#fnote');
   if(g('_honey'))return;
   btn.disabled=true;btn.textContent='Sending…';note.classList.remove('err');
