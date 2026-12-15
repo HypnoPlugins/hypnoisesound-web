@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome · Hypnoise</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0c0b0f">
+<style>
+:root{color-scheme:dark;--bg:#0c0b0f;--ink:#f1ebe1;--mute:#a69e95;--line:rgba(241,235,225,.12);--acc:#ff5b3a;--gold:#f2c14e;--h:"Unbounded",system-ui,sans-serif;--f:"Manrope",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:40px max(5vw,16px);background:#0a090d;color:var(--ink);font:16.5px/1.65 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,13,.55),rgba(10,9,13,.92)),url(/img/h4.jpg) center/cover}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(255,91,58,.28),transparent 50%),radial-gradient(circle at 90% 30%,rgba(128,72,230,.3),transparent 55%)}
+main{max-width:640px;text-align:center}
+.logo{width:min(320px,70vw);margin:0 auto 34px;display:block}
+.ok{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:26px;margin-bottom:18px}
+h1{font:600 clamp(30px,6vw,46px)/1.1 var(--h);margin:0 0 16px}
+p{color:var(--mute);font-size:18px;margin:0 auto 30px;max-width:52ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:rgba(12,11,15,.5);color:var(--ink);font:600 15px var(--f);text-decoration:none}
+.btn:hover{border-color:var(--gold)}
+.btn.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+small{display:block;margin-top:40px;color:var(--mute);font-size:13px}
+small a{color:inherit}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <a href="/"><img class="logo" src="/img/letters.png" alt="Hypnoise"></a>
+  <div class="ok" aria-hidden="true">✓</div>
+  <h1>You're in. Welcome to the tribe.</h1>
+  <p>Your subscription is confirmed. You'll be the first to hear about new releases, gig dates and HypnoPlugins launches and offers. Meanwhile, press play:</p>
+  <div class="row">
+    <a class="btn hot" href="/#music">Latest releases</a>
+    <a class="btn" href="https://soundcloud.com/hypnoisesound" target="_blank" rel="noopener">SoundCloud ↗</a>
+    <a class="btn" href="/plugins/">HypnoPlugins</a>
+  </div>
+  <small><a href="/">hypnoisesound.com</a></small>
+</main>
+</body>
+</html>
