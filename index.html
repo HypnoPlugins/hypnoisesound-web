@@ -93,6 +93,11 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .rc:hover{border-color:var(--gold);transform:translateY(-2px)}
 .rc img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#100e14}
 .rc div{padding:14px 16px 18px}
+.rc.more{display:flex;flex-direction:column;gap:10px;padding:22px;justify-content:center;background:linear-gradient(160deg,rgba(255,190,90,.10),rgba(20,18,26,.9))}
+.rc.more:hover{transform:none}
+.rc.more h3{margin:0}
+.rc.more p{margin:0 0 6px;color:var(--mute)}
+.rc.more .btn{justify-content:center}
 .rc small{color:var(--gold);font-weight:600;font-size:14px}
 .rc h3{font-size:17px;margin-top:6px}
 .rc p{color:var(--mute);font-size:14px;margin:4px 0 0}
@@ -356,12 +361,12 @@ footer .lab img{height:40px;width:auto;opacity:.8}
     <div>
       <span class="kick">Biography</span>
       <h2>Riding the wave of the psychedelic dancefloor</h2>
-      <p class="lead" style="margin-top:22px">Hypnoise is Juan Fontoira: producer, DJ and label boss from Madrid, hooked on the dancefloor since his first desert party in Morocco in 1999.</p>
-      <p>It all started with <b>Delysid</b>. In 2000 Juan teamed up with his friend Andrew Olavarrieta, the Mexican-British producer known as <b>Amplify</b>, and Delysid became his first project: full on psytrance made by two friends for more than twenty-five years now. After years of wild live acts and DJ sets that took them all the way to the Brazilian scene, they released their debut album <b>Noize Infection</b> (2007) on the Cypriot label Noize Conspiracy Records, followed in 2008 by <b>Alternate Structures</b>, with remixes by and for Sirius Isness, Exaile, Azax Syndrom, Menog and more. The duo came back strong in 2022 with <b>Return to the Salsa</b>, followed by <b>FCKN Party</b>, <b>Virtual Simulation</b>, <b>Synthetic Jungle</b>, <b>Taraab</b> and <b>High on Acid</b>, and in 2026 Delysid played the <b>Ozora Main Stage</b>. Today Juan and Andrew also run Maharetta Records together.</p>
-      <p>The Hypnoise project was born in 2010 on Antu Records and Maharetta Records: it started as a duo and is now Juan's solo mission. The first release, <b>L.S.D. (Logical Structures Database)</b>, topped the charts and got played everywhere. The remix EP <b>Retrospective</b>, with Sonic Species, Ital and Tron, reached the worldwide top 5, and the debut album <b>Dimensional Shifting</b> (Antu Records, 2014) went to number one on charts around the globe. In 2018 came the second album, <b>Dance Among the Spirits</b>, on Sacred Technology.</p>
-      <p>Since then he has been riding the wave, traveling and rocking the most prestigious festivals and parties on the planet: <b>Boom</b> (Portugal), <b>Ozora</b> (Hungary), <b>Freqs of Nature</b> (Germany), <b>Shankra</b> (Switzerland), <b>Hadra</b> (France), <b>Respect</b> (Brazil), <b>Quantum Awakening</b> (USA), <b>Sunshine</b> (Japan), <b>Orin Aya</b> (Australia), <b>OverDrive</b> (Japan), <b>The Experience</b> (Thailand), <b>Sunburn</b> (India), <b>Ritual</b> (Mexico), <b>Indigo</b> (Egypt), <b>Rezonance</b> and <b>Origin</b> (South Africa)… and the list goes on.</p>
-      <p>Maharetta Records, his own label and the first psytrance label in Spain, reached its 300th release in 2026 with <b>Hypnoise Re:coded</b>: twelve Hypnoise tracks rebuilt by Galactic Explorers, Amplify, West Galaxy and more.</p>
-      <p>One sound is never enough. Besides Delysid, <b>Sorry 4 Tomorrow</b> is his psytech project with Jaime Cámara, <b>StarSeed</b> the progressive one, <b>Chacruna</b> his bridge to Ital in Chile, and <b>Concha's Nest</b> the newest one, about to fly. Off stage, he builds the instruments he plays with: <b>HypnoPlugins</b>.</p>
+      <p class="lead" style="margin-top:22px">Hypnoise is Juan Fontoira: producer, DJ and label owner from Madrid, hooked on the dancefloor since his first desert party in Morocco in 1999.</p>
+      <p>The Hypnoise project was born in 2010 on Antu Records and Maharetta Records: it started as a duo and is now Juan's solo mission. The first release, <b>L.S.D. (Logical Structures Database)</b>, topped the charts. The remix EP <b>Retrospective</b> reached the worldwide top 5, and the debut album <b>Dimensional Shifting</b> (Antu Records, 2014) went to number one. The second album, <b>Dance Among the Spirits</b>, followed in 2018 on Sacred Technology.</p>
+      <p>Since then he has been traveling and playing the most respected festivals and parties on the planet, from Boom and Ozora to Japan, India, Mexico, Brazil, Australia and South Africa.</p>
+      <p><b>Maharetta Records</b>, his own label and the first psytrance label in Spain, reached its 300th release in 2026 with <b>Hypnoise Re:coded</b>: twelve Hypnoise tracks rebuilt by Galactic Explorers, Amplify, West Galaxy and more.</p>
+      <p>His first project was <b>Delysid</b>, started in 2000 with Amplify (Andrew Olavarrieta): full on together for more than twenty-five years, debut album <i>Noize Infection</i> (2007) on Noize Conspiracy Records, back strong since 2022 and on the Ozora Main Stage in 2026. <b>Sorry 4 Tomorrow</b> is his psytech project with Jaime Cámara, <b>StarSeed</b> the progressive one, <b>Chacruna</b> his project with Ital from Chile and <b>Concha's Nest</b> the newest one, about to fly.</p>
+      <p>Off stage he builds the instruments he plays with: <b>HypnoPlugins</b>.</p>
       <div class="stats">
         <div><b>1999</b><span>Producing psytrance</span></div>
         <div><b>300</b><span>Maharetta releases</span></div>
@@ -386,11 +391,10 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       </div>
     </div>
     <div class="trhead">
-      <h3 class="sub2">Releases <span style="opacity:.55;font-weight:400">· newest first, 2011–2026</span></h3>
+      <h3 class="sub2">Latest releases</h3>
       <div class="arrows"><span class="hint" id="hint">Scroll sideways for more <i aria-hidden="true">→</i></span><button id="prev" aria-label="Previous releases" disabled>←</button><button id="next" aria-label="More releases">→</button></div>
     </div>
     <div class="trwrap" id="trwrap"><div class="track" id="track" tabindex="0" aria-label="Releases, newest first"></div></div>
-    <p class="comps" id="comps"></p>
     <h3 class="sub2" style="margin-top:46px">Albums and EPs</h3>
     <div class="albums" id="albums"></div>
     <p class="labels" style="margin-top:26px">Released on <b>Antu Records</b>, <b>Maharetta Records</b>, <b>Sacred Technology</b>, <b>Nano Records</b>, <b>Free Spirit</b> and <b>24/7 Records</b>.</p>
@@ -524,79 +528,16 @@ const albums=[
   ["fast-furious","Fast & Furious","EP · with Quadrant","album"],
   ["trippy","Trippy","EP · with Lunatica","album"]
 ];
-const rels=[
-  ["high-on-acid-7380032", "https://maharettarecords.bandcamp.com/album/delysid-high-on-acid", "High on Acid", "Delysid, Hypnoise & Amplify (MX) · Maharetta · 2026"],
-  ["taraab-7149490", "https://digitalom.bandcamp.com/track/taraab", "Taraab", "Delysid, Hypnoise & Amplify (MX) · Digital Om · 2026"],
-  ["the-vision-fiction-rs-rmx-4990843", "https://maharettarecords.bandcamp.com/track/hypnoise-shivatree-the-vision-fiction-rmx", "The Vision (Fiction remix)", "Hypnoise & Shivatree · Maharetta · 2025"],
-  ["arcane-4781700", "https://maharettarecords.bandcamp.com/album/west-galaxy-hypnoise-arcane", "Arcane", "Hypnoise & West Galaxy · Maharetta · 2024"],
-  ["baiana-4707077", "https://maharettarecords.bandcamp.com/track/delysid-west-galaxy-baiana", "Baiana", "Hypnoise, Amplify (MX) & West Galaxy · Maharetta · 2024"],
-  ["the-vision-aktyum-rmx-4718144", "https://maharettarecords.bandcamp.com/track/hypnoise-shivatree-the-vision-aktyum-rmx", "The Vision (Aktyum remix)", "Hypnoise & Shivatree · Maharetta · 2024"],
-  ["unified-field-ana-valeriano-rmx-4567826", "https://maharettarecords.bandcamp.com/track/hypnoise-unified-field-ana-valeriano-rmx", "Unified Field (Ana Valeriano remix)", "Hypnoise · Maharetta · 2024"],
-  ["virtual-simulation-4424886", "https://maharettarecords.bandcamp.com/track/delysid-virtual-simulation", "Virtual Simulation", "Delysid, Hypnoise & Amplify (MX) · Maharetta · 2024"],
-  ["aztecia-4357556", "https://open.spotify.com/search/Hypnoise%20Aztecia", "Aztecia", "Hypnoise & Mr Peculiar · Tribeadelic · 2023"],
-  ["do-you-wanna-dance-aktyum-remix-4348682", "https://maharettarecords.bandcamp.com/track/hypnoise-aktyum-do-you-wanna-dance-aktyum-rmx", "Do You Wanna Dance (Aktyum remix)", "Hypnoise · Maharetta · 2023"],
-  ["fckn-party-4099511", "https://maharettarecords.bandcamp.com/track/delysid-fckn-party", "FCKN Party", "Delysid, Hypnoise & Amplify (MX) · Maharetta · 2023"],
-  ["return-to-the-salsa-3893131", "https://maharettarecords.bandcamp.com/album/return-to-the-salsa", "Return to the Salsa", "Delysid, Hypnoise & Amplify (MX) · Maharetta · 2022"],
-  ["hb-zen-samurai", "https://hypnoise.bandcamp.com/track/zen-samurai", "Zen Samurai", "Hypnoise · Future Music · 2022"],
-  ["spartan-law-hypnoise-amplify-remix-3734861", "https://maharettarecords.bandcamp.com/album/spartan-law", "Spartan Law (Hypnoise & Amplify remix)", "Delysid · Maharetta · 2022"],
-  ["valiente-3709387", "https://maharettarecords.bandcamp.com/album/valiente", "Valiente", "Hypnoise & West Galaxy · Maharetta · 2022"],
-  ["big-trouble-hypnoise-remix-3707206", "https://hypnoise.bandcamp.com/track/big-trouble-hypnoise-rmx", "Big Trouble (Hypnoise remix)", "M-Theory · Blacklite · 2022"],
-  ["hypnotic-light-encounters-3677382", "https://maharettarecords.bandcamp.com/album/hypnotic-light-encounters", "Hypnotic Light Encounters", "Hypnoise & Inner Lux · Maharetta · 2022"],
-  ["externalities-3646454", "https://maharettarecords.bandcamp.com/album/externalities", "Externalities", "Hypnoise & Cambium · Maharetta · 2022"],
-  ["do-you-wanna-dance-3619384", "https://maharettarecords.bandcamp.com/album/do-you-wanna-dance", "Do You Wanna Dance", "Hypnoise & Aktyum · Maharetta · 2022"],
-  ["hb-sparks", "https://hypnoise.bandcamp.com/track/sparks", "Sparks", "Hypnoise · 2022"],
-  ["quadraphonic-3577437", "https://maharettarecords.bandcamp.com/album/quadraphonic", "Quadraphonic", "Hypnoise, Lunatica, Hypatia & Zephirus Kane · Maharetta · 2021"],
-  ["three-benevolent-aliens-3564067", "https://hypnoise.bandcamp.com/track/three-benevolent-aliens", "Three Benevolent Aliens", "Pogo & Hypnoise · Nano · 2021"],
-  ["omega-point-hypnoise-remix-3537691", "https://maharettarecords.bandcamp.com/album/omega-point-hypnoise-remix", "Omega Point (Hypnoise remix)", "MoRsei · Maharetta · 2021"],
-  ["hypnoise-remixed-by-duke-gonzo-3534173", "https://maharettarecords.bandcamp.com/album/hypnoise-remixed-by-duke-gonzo", "Remixed by Duke & Gonzo", "Hypnoise & Starlab · Maharetta · 2021"],
-  ["pretty-high-3503562", "https://maharettarecords.bandcamp.com/album/pretty-high-m-theory-remix", "Pretty High", "Hypnoise & Starlab · Maharetta · 2021"],
-  ["hb-animal", "https://hypnoise.bandcamp.com/track/animal", "Animal", "Hypnoise · PsynOpticz · 2021"],
-  ["hypnoise-shivatree-the-vision-remixes-3453290", "https://maharettarecords.bandcamp.com/album/the-vision-remixes", "The Vision Remixes", "Hypnoise & Shivatree · Maharetta · 2021"],
-  ["visionary-world-3383093", "https://maharettarecords.bandcamp.com/album/visionary-world", "Visionary World", "Amplify (MX) & Hypnoise · Maharetta · 2021"],
-  ["hb-betatun", "https://hypnoise.bandcamp.com/track/betatun", "Betatun", "Hypnoise · GoaProductions · 2021"],
-  ["hb-global-offensive", "https://hypnoise.bandcamp.com/track/global-offensive", "Global Offensive (Hypnoise remix)", "Djantrix & Middle Mode · 2021"],
-  ["rock-om-3300989", "https://maharettarecords.bandcamp.com/album/rock-om", "Rock Om", "Hypnoise & Sensescape · Maharetta · 2021"],
-  ["cre-arte-3177139", "https://maharettarecords.bandcamp.com/album/cre-arte", "Cre-Arte", "Hypnoise & Hypatia · Maharetta · 2020"],
-  ["be-quiet-3129598", "https://maharettarecords.bandcamp.com/album/be-quiet", "Be Quiet", "Hypnoise & Hypatia · Maharetta · 2020"],
-  ["krkele-3024333", "https://open.spotify.com/search/Hypnoise%20Krkele", "Krkele", "Hypnoise & Makida · Tesseract Studio · 2020"],
-  ["on-your-planet-2943374", "https://maharettarecords.bandcamp.com/album/on-your-planet", "On Your Planet", "Hypnoise & Contineum · Maharetta · 2020"],
-  ["the-vision-2881074", "https://maharettarecords.bandcamp.com/album/the-vision", "The Vision", "Hypnoise & Shivatree · Maharetta · 2020"],
-  ["kaleidosmoke-2881925", "https://open.spotify.com/search/Hypnoise%20Kaleidosmoke", "Kaleidosmoke", "Pogo & Hypnoise · Nano · 2020"],
-  ["symbolic-creatures-morsei-remix-2834620", "https://maharettarecords.bandcamp.com/album/symbolic-creatures", "Symbolic Creatures (MoRsei remix)", "Hypnoise · Maharetta · 2020"],
-  ["unified-field-2771019", "https://maharettarecords.bandcamp.com/album/unified-field", "Unified Field", "Hypnoise · Maharetta · 2020"],
-  ["noise-casting-2737546", "https://maharettarecords.bandcamp.com/album/noise-casting", "Noise Casting", "Mental Broadcast & Hypnoise · Maharetta · 2019"],
-  ["high-vibration-2719937", "https://maharettarecords.bandcamp.com/album/high-vibration", "High Vibration", "Hypnoise & MoRsei · Maharetta · 2019"],
-  ["mandatory-psy-2614350", "https://maharettarecords.bandcamp.com/album/mandatory-psy", "Mandatory Psy", "Hypnoise & Fiction (RS) · Maharetta · 2019"],
-  ["spirit-of-nature-2604617", "https://maharettarecords.bandcamp.com/album/spirit-of-nature", "Spirit of Nature", "Spectra Sonics & Hypnoise · Maharetta · 2019"],
-  ["once-upon-a-line-2592936", "https://maharettarecords.bandcamp.com/album/once-upon-a-line", "Once Upon a Line", "Hypnoise · Maharetta · 2019"],
-  ["pretty-high-2520341", "https://maharettarecords.bandcamp.com/album/pretty-high", "Pretty High", "Hypnoise & Starlab · Maharetta · 2019"],
-  ["sacred-geometry-2460210", "https://maharettarecords.bandcamp.com/album/sacred-geometry", "Sacred Geometry", "Hypnoise & Makida · Maharetta · 2019"],
-  ["logic-noise-2413795", "https://maharettarecords.bandcamp.com/album/logic-noise", "Logic Noise", "Hypnoise & Reversed Logic · Maharetta · 2018"],
-  ["the-outside-2396757", "https://open.spotify.com/search/Hypnoise%20The%20Outside", "The Outside", "Hypnoise · Sacred Technology · 2018"],
-  ["imaginary-outlines-2395893", "https://maharettarecords.bandcamp.com/album/imaginary-outlines", "Imaginary Outlines", "Hypnoise · Maharetta · 2018"],
-  ["static-energy-2334931", "https://maharettarecords.bandcamp.com/album/static-energy", "Static Energy", "Hypnoise & The Alchemists · Maharetta · 2018"],
-  ["fast-furious-2334901", "https://maharettarecords.bandcamp.com/album/fast-furious", "Fast & Furious", "Quadrant & Hypnoise · Maharetta · 2018"],
-  ["organic-machinery-1052306", "https://maharettarecords.bandcamp.com/album/hypnoise-organic-machinery", "Organic Machinery", "Hypnoise · Maharetta · 2017"],
-  ["trippy-1913228", "https://maharettarecords.bandcamp.com/album/trippy", "Trippy", "Hypnoise & Lunatica · Maharetta · 2017"],
-  ["vuela-1926891", "https://open.spotify.com/search/Hypnoise%20Vuela", "Vuela", "Hypnoise & Lunatica · Antu · 2017"],
-  ["invisible-reality-1906884", "https://maharettarecords.bandcamp.com/album/hypnoise-tat-invisible-reality", "Invisible Reality", "Hypnoise & Tat · Maharetta · 2016"],
-  ["we-are-animals-1765452", "https://open.spotify.com/search/Hypnoise%20We%20Are%20Animals", "We Are Animals", "Render & Hypnoise · Mutagen · 2016"],
-  ["hypnotica-1772007", "https://open.spotify.com/search/Hypnoise%20Hypnotica", "Hypnotica", "Hypnoise & Lunatica · Own Spirit · 2016"],
-  ["crystal-space-1733416", "https://open.spotify.com/search/Hypnoise%20Crystal%20Space", "Crystal Space", "Spinal Fusion & Hypnoise · Profound · 2016"],
-  ["aurora-1692314", "https://maharettarecords.bandcamp.com/track/aurora", "Aurora", "Spinal Fusion & Hypnoise · Maharetta · 2016"],
-  ["deeper-1672277", "https://open.spotify.com/search/Hypnoise%20Deeper", "Deeper", "Hypnoise & Ital · Antu · 2015"],
-  ["psychotria-viridis-1592160", "https://open.spotify.com/search/Hypnoise%20Psychotria%20Viridis", "Psychotria Viridis", "Hypnoise, Chacruna & Ital · Antu · 2015"],
-  ["tonatiuh-1216982", "https://open.spotify.com/search/Hypnoise%20Tonatiuh", "Tonatiuh", "Ital & Hypnoise · Antu · 2013"],
-  ["whipala-982351", "https://open.spotify.com/search/Hypnoise%20Whipala", "Whipala", "Ital, Hypnoise, Tera & Telepatic · Antu · 2012"],
-  ["the-mystery-remixes-967140", "https://open.spotify.com/search/Hypnoise%20The%20Mystery", "The Mystery (Remixes)", "Hypnoise · Blacklite · 2012"],
-  ["shangri-la-838338", "https://open.spotify.com/search/Hypnoise%20Shangri-la", "Shangri-la", "Ital & Hypnoise · Antu · 2011"],
-  ["logical-structures-database-352319", "https://open.spotify.com/search/Hypnoise%20Logical%20Structures%20Database", "Logical Structures Database", "Hypnoise · Antu · 2011"]
-];
-const comps=["Spirit of Sound Vol. 5 (Maharetta, out 18 December 2026)","Time and Space (Maharetta)","Spirit of Sound Vol. III (Maharetta)","Psy-Trance Odyssey Vol. 03 (LW Recordings)","100th Release (Transcape)","Morphing Integrated Neural Device (Womb)","Universal Frequencies Vol. 16 (Digital Om)","Audio Unity (Audio Unit)","Mutations II (Maharetta)","Hypatia & Friends (Digital Om)","Synesthesia (Believe Lab)","The Tribe Enchanters Vol. 02 (Blacklite)"];
+let rels=[{"title": "Hypnoise Re:coded", "by": "Hypnoise", "label": "Maharetta", "date": "2026-11-20", "link": "https://maharettarecords.bandcamp.com/album/hypnoise-re-coded", "cover": "img/cov/auto/1129288121.jpg"}, {"title": "High on Acid", "by": "Delysid, Amplify (MX) & Hypnoise", "label": "Maharetta", "date": "2026-09-25", "link": "https://maharettarecords.bandcamp.com/album/delysid-high-on-acid", "cover": "img/cov/auto/1060958432.jpg"}, {"title": "Taraab", "by": "Delysid, Amplify (MX) & Hypnoise", "label": "Digital Om", "date": "2026-07-24", "link": "https://digitalom.bandcamp.com/track/taraab", "cover": "img/cov/auto/1018774381.jpg"}, {"title": "The Vision (Fiction remix)", "by": "Hypnoise & Shivatree", "label": "Maharetta", "date": "2025-04-25", "link": "https://maharettarecords.bandcamp.com/track/hypnoise-shivatree-the-vision-fiction-rmx", "cover": "img/cov/auto/859709522.jpg"}, {"title": "Arcane", "by": "Hypnoise & West Galaxy", "label": "Maharetta", "date": "2024-11-22", "link": "https://maharettarecords.bandcamp.com/album/west-galaxy-hypnoise-arcane", "cover": "img/cov/auto/859141982.jpg"}, {"title": "Baiana", "by": "Hypnoise, Amplify (MX) & West Galaxy", "label": "Maharetta", "date": "2024-10-11", "link": "https://maharettarecords.bandcamp.com/track/delysid-west-galaxy-baiana", "cover": "img/cov/auto/859142052.jpg"}, {"title": "The Vision (Aktyum remix)", "by": "Hypnoise & Shivatree", "label": "Maharetta", "date": "2024-09-27", "link": "https://maharettarecords.bandcamp.com/track/hypnoise-shivatree-the-vision-aktyum-rmx", "cover": "img/cov/auto/859142042.jpg"}, {"title": "Unified Field (Ana Valeriano remix)", "by": "Hypnoise", "label": "Maharetta", "date": "2024-06-21", "link": "https://maharettarecords.bandcamp.com/track/hypnoise-unified-field-ana-valeriano-rmx", "cover": "img/cov/auto/859142002.jpg"}, {"title": "Virtual Simulation", "by": "Delysid, Amplify (MX) & Hypnoise", "label": "Maharetta", "date": "2024-03-01", "link": "https://maharettarecords.bandcamp.com/track/delysid-virtual-simulation", "cover": "img/cov/auto/859145092.jpg"}, {"title": "Aztecia", "by": "Mr Peculiar & Hypnoise", "label": "Tribeadelic", "date": "2023-12-25", "link": "https://open.spotify.com/search/Mr%20Peculiar%20Aztecia", "cover": "img/cov/auto/517194222.jpg"}, {"title": "Do You Wanna Dance (Aktyum remix)", "by": "Hypnoise", "label": "Maharetta", "date": "2023-12-08", "link": "https://maharettarecords.bandcamp.com/track/hypnoise-aktyum-do-you-wanna-dance-aktyum-rmx", "cover": "img/cov/auto/859720752.jpg"}, {"title": "FCKN Party", "by": "Delysid, Amplify (MX) & Hypnoise", "label": "Maharetta", "date": "2023-05-12", "link": "https://maharettarecords.bandcamp.com/track/delysid-fckn-party", "cover": "img/cov/auto/859728592.jpg"}];
+
 const card=(x,kind)=>`<a class="rc" href="${bc}/${kind}/${x[0]}"><img src="img/cov/${x[0]}.jpg" alt="Cover of ${x[1]}" loading="lazy"><div>${kind==='album'?`<small>${x[2]}</small><h3>${x[1]}</h3>`:`<h3>${x[1]}</h3><p>${x[2]}</p>`}</div></a>`;
 $('#albums').innerHTML=albums.map(x=>card(x,'album')).join('');
-$('#track').innerHTML=rels.map(x=>`<a class="rc" href="${x[1]}"><img src="img/cov/r/${x[0]}.jpg" alt="Cover of ${x[2]}" loading="lazy" width="300" height="300"><div><h3>${x[2]}</h3><p>${x[3]}</p></div></a>`).join('');
-$('#comps').innerHTML='<b>Also on compilations:</b> '+comps.join(' · ');
+const relEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const drawRels=()=>{$('#track').innerHTML=rels.map(x=>`<a class="rc" href="${relEsc(x.link)}" target="_blank" rel="noopener"><img src="${relEsc(x.cover)}" alt="Cover of ${relEsc(x.title)}" loading="lazy" width="300" height="300"><div><h3>${relEsc(x.title)}</h3><p>${relEsc(x.by)}${x.label?' · '+relEsc(x.label):''} · ${x.date.slice(0,4)}</p></div></a>`).join('')+
+  `<div class="rc more"><span class="kick">Older releases</span><h3>Fifteen years of music</h3><p>The full catalogue, from Logical Structures Database (2011) to today.</p><a class="btn hot" href="https://hypnoise.bandcamp.com/music" target="_blank" rel="noopener">Bandcamp ↗</a><a class="btn" href="https://maharettarecords.bandcamp.com/" target="_blank" rel="noopener">Maharetta ↗</a><a class="btn" href="https://open.spotify.com/artist/0q4dv8TKspFmOvFfsmnrTO" target="_blank" rel="noopener">Spotify ↗</a></div>`;
+  try{trState()}catch(e){}};
+drawRels();
+fetch('data/feed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(f=>{if(f&&f.releases&&f.releases.length){rels=f.releases;drawRels()}window.hypnoFeed=f;document.dispatchEvent(new Event('hypnofeed'))}).catch(()=>{});
 const social=[["SoundCloud","https://soundcloud.com/hypnoisesound"],["Spotify","https://open.spotify.com/artist/0q4dv8TKspFmOvFfsmnrTO"],["Bandcamp","https://hypnoise.bandcamp.com"],["Beatport","https://www.beatport.com/artist/hypnoise/184246"],["Instagram","https://www.instagram.com/hypnoiseofficial"],["Facebook","https://www.facebook.com/hypnoisesound"],["YouTube","https://www.youtube.com/c/hypnoisepsytrance"]];
 $('#listen').innerHTML=social.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('');
 const geo=(c,seed,n)=>{
@@ -1143,9 +1084,14 @@ const pick=(k,play)=>{const s=sets[k];cur=k;pt.textContent=s[1];pm.textContent=s
   v.pause();pl.innerHTML='<div id="ytp"></div>';
   api().then(()=>{if(cur!==k)return;yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:s[0],playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
     events:{onStateChange:e=>{if(e.data===1)shield(false);else if(e.data===2)shield(true,false);else if(e.data===0)shield(true,true)}}})})};
-box.innerHTML=sets.map((s,k)=>`<button type="button" data-k="${k}"><img src="img/live/yt-${s[0]}.jpg" alt="" loading="lazy"><b>${esc(s[1])}</b><small>${esc(s[2])}</small></button>`).join('');
+const drawSets=()=>{box.innerHTML=sets.map((s,k)=>`<button type="button" data-k="${k}"><img src="img/live/yt-${s[0]}.jpg" alt="" loading="lazy"><b>${esc(s[1])}</b><small>${esc(s[2])}</small></button>`).join('')};
+drawSets();
 box.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.k,true)};
 pick(0,false);
+const addVids=f=>{if(!f||!f.videos)return;const cut=new Date(Date.now()-365*864e5).toISOString().slice(0,10),have=new Set(sets.map(x=>x[0]));
+  const nv=f.videos.filter(x=>x.date>=cut&&!have.has(x.id)).map(x=>[x.id,x.title,'New on YouTube · '+x.date.slice(0,4)]);
+  if(!nv.length)return;sets.unshift(...nv);drawSets();if(!yt)pick(0,false);else cur+=nv.length};
+if(window.hypnoFeed)addVids(window.hypnoFeed);else document.addEventListener('hypnofeed',()=>addVids(window.hypnoFeed),{once:true});
 }
 </script>
 <script>document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
