@@ -3,9 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HypnoGroove · HypnoPlugins</title>
-<meta name="claude:search" content="Product page for HypnoPlugins and its first instrument plugin, HypnoGroove: screenshots of the line view, synth editor and mixer, how it works in three steps, feature sections, specifications, pricing and frequently asked questions. Graphite and violet palette like an audio plugin interface. Similar to a software instrument landing page.">
-<meta name="description" content="HypnoGroove by HypnoPlugins: one line, many sounds. An instrument plugin for macOS and Windows (VST3, AU, standalone) that writes evolving lines with up to sixteen sounds: samples, its own wavetable synth or your plugins.">
+<title>HypnoGroove · Generative instrument plugin by HypnoPlugins</title>
+<meta name="claude:search" content="Product page for HypnoPlugins and its first instrument plugin, HypnoGroove: screenshots of the line view, synth editor, effects and mixer, how it works in three steps, feature sections, specifications, pricing and frequently asked questions. Graphite and violet palette like an audio plugin interface. Similar to a software instrument landing page.">
+<meta name="description" content="HypnoGroove is an instrument plugin for macOS and Windows (VST3, AU, standalone) that writes evolving lines with up to sixteen sounds: your samples, a wavetable synth or your own plugins.">
+<link rel="canonical" href="https://hypnoisesound.com/plugins/hypnogroove/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HypnoPlugins">
+<meta property="og:title" content="HypnoGroove · Generative instrument plugin by HypnoPlugins">
+<meta property="og:description" content="HypnoGroove is an instrument plugin for macOS and Windows (VST3, AU, standalone) that writes evolving lines with up to sixteen sounds: your samples, a wavetable synth or your own plugins.">
+<meta property="og:url" content="https://hypnoisesound.com/plugins/hypnogroove/">
+<meta property="og:image" content="https://hypnoisesound.com/plugins/img/og-hypnogroove.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HypnoGroove by HypnoPlugins: one line, many sounds">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -23,6 +34,8 @@ h2{font-size:clamp(30px,4vw,46px)}
 h3{font-size:21px;line-height:1.25}
 p{margin:0 0 1em;max-width:66ch}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 16px;border-radius:8px;background:var(--acc2);color:#fff;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 .band{padding:clamp(56px,8vw,112px) var(--gut)}
 .in{max-width:1240px;margin:0 auto}
 .lead{color:var(--mute);font-size:18px}
@@ -45,11 +58,12 @@ nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .back{color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
 .back:hover{color:var(--ink)}
-@media(max-width:900px){nav ul{display:none}.brand{margin-right:auto}}
+@media(max-width:900px){html{scroll-padding-top:124px}nav{flex-wrap:wrap;gap:4px 22px;padding-bottom:6px}.brand{margin-right:auto}nav ul{order:3;flex-basis:100%;margin:0;gap:14px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}nav ul::-webkit-scrollbar{display:none}nav li{flex:none}nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}}
 
 .hero{padding-bottom:0;background:radial-gradient(ellipse at 50% 0%,rgba(106,95,163,.28),transparent 62%)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:40px}
 .hero h1 span{color:var(--acc)}
+.hero .plat{margin:12px 0 0}
 .hero .sub{font-size:19px;color:var(--mute);margin:18px 0 0}
 .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(138,127,208,.08)}
 .hero .shot{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0}
@@ -58,6 +72,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 .steps div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
 .steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--acc2);font-size:15px;margin-bottom:14px}
+.steps h3:first-child{margin-top:2px}
 .steps p{color:var(--mute);margin:8px 0 0;font-size:15.5px}
 @media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
 
@@ -76,12 +91,18 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .specs b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:600;color:var(--acc);line-height:1}
 .specs span{color:var(--mute);font-size:14.5px}
 
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 28px;margin:30px 0 0}
+.req dt{font-weight:600}
+.req dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:520px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div{padding:18px}}
+
 .price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:34px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
 .card.main{border-color:#6a5fa3;background:linear-gradient(170deg,#211f2d,#19181d)}
 .card .amt{font-size:40px;font-weight:600;margin:8px 0 4px}
 .card ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;color:var(--mute)}
-.card li::before{content:"✓";color:var(--play);margin-right:10px;font-weight:700}
+.card li{position:relative;padding-left:26px}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--play);font-weight:700}
 @media(max-width:820px){.price{grid-template-columns:minmax(0,1fr)}}
 
 details{border-bottom:1px solid var(--line)}
@@ -103,6 +124,7 @@ details p{color:var(--mute);margin:0 0 18px}
 .crumbs [aria-current]{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:30px var(--gut) calc(30px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.legal{flex-basis:100%;font-size:12.5px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -112,9 +134,10 @@ footer a:hover{color:var(--ink)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0c0b0f">
+<meta name="theme-color" content="#0c0c0e">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main">
   <a class="brand" href="/plugins/" aria-label="HypnoPlugins: all plugins">
@@ -124,14 +147,18 @@ footer a:hover{color:var(--ink)}
   <ul>
     <li><a href="#how">How it works</a></li>
     <li><a href="#features">Features</a></li>
-    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#pricing">Trial &amp; price</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
-  <a class="btn" href="#pricing">Account</a>
+  <a class="btn" href="#pricing">Get notified</a>
 </nav>
 <div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Hypnoise</a></li><li><a href="/plugins/">HypnoPlugins</a></li><li><span aria-current="page">HypnoGroove</span></li></ol></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hypnoise", "item": "https://hypnoisesound.com/"}, {"@type": "ListItem", "position": 2, "name": "HypnoPlugins", "item": "https://hypnoisesound.com/plugins/"}, {"@type": "ListItem", "position": 3, "name": "HypnoGroove", "item": "https://hypnoisesound.com/plugins/hypnogroove/"}]}</script>
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HypnoGroove", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Virtual instrument plugin", "operatingSystem": "macOS 11 or later, Windows 10 or later (64-bit)", "description": "HypnoGroove is an instrument plugin for macOS and Windows (VST3, AU, standalone) that writes evolving lines with up to sixteen sounds: your samples, a wavetable synth or your own plugins.", "url": "https://hypnoisesound.com/plugins/hypnogroove/", "image": "https://hypnoisesound.com/plugins/img/og-hypnogroove.jpg", "author": {"@type": "Organization", "name": "HypnoPlugins", "url": "https://hypnoisesound.com/plugins/"}}</script>
+
+<main id="main">
 <header class="band hero" id="top" style="padding-top:clamp(28px,4vw,56px)">
   <div class="in">
     <div class="top">
@@ -139,24 +166,26 @@ footer a:hover{color:var(--ink)}
         <span class="kick">HypnoGroove · instrument plugin</span>
         <h1>One line.<br><span>Many sounds.</span></h1>
         <p class="sub">Every note of the line is one of sixteen sounds: a sample, the built‑in wavetable synth or any instrument you own. Hit Random and the line moves; lock what you love.</p>
+        <p class="note plat">In development · macOS and Windows · VST3, AU and standalone</p>
       </div>
       <div class="row">
-        <a class="btn hot" href="#pricing">Try free</a>
+        <a class="btn hot" href="#pricing">Get notified at launch</a>
         <a class="btn" href="#features">See features</a>
       </div>
     </div>
-    <div class="shot"><img src="../img/line.jpg" alt="HypnoGroove line view: a Goa sequence of four synth sounds, the line with its notes, sound cards, source macros, repeat panel and filter and envelope graphs" width="1440" height="900"></div>
+    <div class="shot"><img src="/plugins/img/line.webp" srcset="/plugins/img/line-760.webp 760w, /plugins/img/line.webp 1296w" sizes="(max-width:1380px) 90vw, 1240px" alt="HypnoGroove, line view: the line with the notes of seven sounds, the sound cards, the synth macros, the repeat panel and the filter and envelope graphs" width="1296" height="848" fetchpriority="high"></div>
   </div>
 </header>
 
 <section class="band" id="how">
   <div class="in">
     <span class="kick">How it works</span>
-    <h2>From one key to a whole groove</h2>
+    <h2>The moving layer over your track</h2>
+    <p class="lead" style="margin-top:18px">Your kick, bass and lead stay in your DAW. HypnoGroove adds the voices, stabs, textures and answers around them, in key and in time.</p>
     <div class="steps">
-      <div><b>1</b><h3>Start a line</h3><p>Pick one of 84 factory sequences, from Goa and full on to forest, psytech and techno, or let New Line write one in your key and scale.</p></div>
-      <div><b>2</b><h3>Fill the sounds</h3><p>Sounds finds a bass, lead, answer or pad for every role in your own sample folders, the internal synth or your plugin presets.</p></div>
-      <div><b>3</b><h3>Play and evolve</h3><p>Hold a note and the line plays. Random and Evolve move position, length, reverse, FX and pitch, and only what you leave unlocked.</p></div>
+      <div><b>1</b><h3>Start a line</h3><p>Open a preset, load a factory sequence, or press New Line and let the engine write one in your key and scale.</p></div>
+      <div><b>2</b><h3>Choose the sounds</h3><p>Sounds finds one for every role of the line in your own sample folders, the internal synth or the presets of your plugins.</p></div>
+      <div><b>3</b><h3>Play and evolve</h3><p>Hold a note, or follow your DAW. Random varies the line, Evolve keeps it changing as it plays, and what you lock stays.</p></div>
     </div>
   </div>
 </section>
@@ -167,13 +196,42 @@ footer a:hover{color:var(--ink)}
       <span class="kick">The line</span>
       <h2>A phrase engine, not a step sequencer</h2>
       <ul>
-        <li><b>Once, Times or Loop</b> for each sound, spread at random, evenly or as echoes.</li>
-        <li><b>Locks</b> per sound and per section, partial locks for position, length, reverse, FX and pitch.</li>
-        <li><b>53 scales</b>, follow the key you play or stay fixed to a root.</li>
-        <li><b>8 snapshots</b> and a history, automatable from your DAW.</li>
+        <li><b>Once, Times or Loop</b> for each sound, spread at random, evenly or as echoes, in cycles of up to 128 bars.</li>
+        <li><b>Random or New Line.</b> One gives you a subtle, medium or wild variation; the other starts again. Both work on the whole line or on one sound.</li>
+        <li><b>Locks</b> per note, sound and section, or only for position, length, reverse, FX or pitch.</li>
+        <li><b>One track per sound</b> when you want to edit: copy, paste, duplicate, undo, stutter, tape stop and reverse on any note.</li>
+        <li><b>Rec</b> puts what you play on a keyboard into the line, with count‑in and click.</li>
       </ul>
     </div>
-    <div class="shot"><img src="../img/line.jpg" alt="The line and its sound cards" loading="lazy" width="1440" height="900"></div>
+    <div class="shot"><img src="/plugins/img/tracks.webp" srcset="/plugins/img/tracks-760.webp 760w, /plugins/img/tracks.webp 1296w" sizes="(max-width:860px) 90vw, 690px" alt="The line unfolded into one track per sound, with random, new, mute, solo and lock buttons on each track" width="1296" height="848" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in feat flip">
+    <div class="txt">
+      <span class="kick">The Events engine</span>
+      <h2>Few gestures, with room for their tails</h2>
+      <ul>
+        <li><b>It measures each tail</b> and leaves space for it, so long delays and reverbs can breathe.</li>
+        <li><b>Roles.</b> A low anchor, big moments, answers, short pickups and reversed swells that land on the beat.</li>
+        <li><b>Density, Tension and Register</b> shape how much happens, when, and how far apart the sounds sit.</li>
+        <li><b>Classic engine</b> for busier lines, one click away.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="/plugins/img/events.webp" srcset="/plugins/img/events-760.webp 760w, /plugins/img/events.webp 1072w" sizes="(max-width:860px) 90vw, 690px" alt="The line engine panel set to Events: knobs for density, tension, register, reverse, section, complexity, note FX and evolve, and the arrangement shape" width="1072" height="382" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <span class="kick">The sounds</span>
+    <h2>Your library, already in its place</h2>
+    <div class="steps">
+      <div><h3>Samples</h3><p>Point it at your sample folders. Groups of up to eight samples per sound, region and fades, reversed regions per note, tempo and key detection, and time‑stretch to your project.</p></div>
+      <div><h3>Your plugins</h3><p>Load VST3 or AU instruments as sounds, browse their presets and move them with eight macros. Reads preset folders of Serum, Vital, Zebra2, Phase Plant and Pigments.</p></div>
+      <div><h3>Character</h3><p>Pick one, such as Dub Space, Glass and Metal or Desert Ceremony. It chooses the sounds together with their octave, level, pan and effects. Undo it if you change your mind.</p></div>
+    </div>
   </div>
 </section>
 
@@ -183,73 +241,98 @@ footer a:hover{color:var(--ink)}
       <span class="kick">The synth</span>
       <h2>A real wavetable synth inside</h2>
       <ul>
-        <li><b>3 oscillators</b>, classic or wavetable, with unison, FM and ring mod.</li>
-        <li><b>16 wavetables</b> built in, plus your own .wav tables from Serum.</li>
-        <li><b>Filter, two extra envelopes</b> and an 8‑slot modulation matrix.</li>
-        <li><b>67 presets</b> for basses, acid, squelch, leads, stabs, pads and FX, with 8 macros each.</li>
+        <li><b>3 oscillators,</b> classic or wavetable, with unison, FM and ring mod.</li>
+        <li><b>Wavetables</b> built in, plus your own .wav tables, including the ones made for Serum.</li>
+        <li><b>A filter per voice,</b> ladder included, two extra envelopes and an 8‑slot modulation matrix.</li>
+        <li><b>Its own effects:</b> distortion, chorus, phaser, multiband compressor and width.</li>
+        <li><b>A large preset library,</b> from acid and squelch to voices, bells, pads and drones, with 8 macros each.</li>
       </ul>
     </div>
-    <div class="shot"><img src="../img/detail.jpg" alt="The synth editor: three oscillators with a wavetable display, filter graph, envelopes and modulation matrix" loading="lazy" width="1440" height="900"></div>
+    <div class="shot"><img src="/plugins/img/synth.webp" srcset="/plugins/img/synth-760.webp 760w, /plugins/img/synth.webp 1296w" sizes="(max-width:860px) 90vw, 690px" alt="The synth editor: three oscillators with wavetable displays, filter graph, two envelopes, modulation matrix and preview keyboard" width="1296" height="848" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="in feat">
     <div class="txt">
-      <span class="kick">The mixer</span>
-      <h2>Mix inside, or send every sound out</h2>
+      <span class="kick">The effects</span>
+      <h2>A full chain on every sound</h2>
       <ul>
-        <li><b>16 stereo outputs</b> to mix each sound in your DAW.</li>
-        <li><b>7‑band EQ</b> per sound: digital, analog or linear phase.</li>
-        <li><b>Delay and reverb</b> per sound, plus two plugin inserts each.</li>
-        <li><b>Master limiter</b> and two master inserts.</li>
+        <li><b>Drive, compressor and modulation,</b> each with its own graph and presets.</li>
+        <li><b>Delay:</b> stereo, ping‑pong, tape, analog, reverse and more, in sync or in milliseconds, with ducking and freeze.</li>
+        <li><b>Reverb:</b> hall, plate, room, cloud and shimmer.</li>
+        <li><b>7‑band EQ</b> with live analyzer: digital, analog or linear phase.</li>
+        <li><b>Filter, envelope and two LFOs</b> per sound, plus two slots for your own effect plugins.</li>
       </ul>
     </div>
-    <div class="shot"><img src="../img/mixer.jpg" alt="The mixer: channel strips with inserts, sends, faders and meters, and the master with limiter" loading="lazy" width="1440" height="900"></div>
+    <div class="shot"><img src="/plugins/img/fx.webp" srcset="/plugins/img/fx-760.webp 760w, /plugins/img/fx.webp 1296w" sizes="(max-width:860px) 90vw, 690px" alt="The effects page of one sound: delay, reverb, drive, compressor, modulation, effect plugin slots and parametric EQ" width="1296" height="848" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
 <section class="band">
+  <div class="in feat flip">
+    <div class="txt">
+      <span class="kick">The mixer</span>
+      <h2>Mix inside, or send every sound out</h2>
+      <ul>
+        <li><b>16 stereo outputs</b> to mix each sound on its own track of your DAW.</li>
+        <li><b>Faders and meters</b> with peak hold, solo, mute, pan and sends for every sound.</li>
+        <li><b>Master</b> with limiter, ceiling and two effect plugin slots.</li>
+        <li><b>Automation.</b> Random, New Line, snapshots, macros and the sound parameters are open to your DAW.</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="/plugins/img/mixer.webp" srcset="/plugins/img/mixer-760.webp 760w, /plugins/img/mixer.webp 1296w" sizes="(max-width:860px) 90vw, 690px" alt="The mixer: seven channel strips with inserts, sends, pan, EQ curve, faders and meters, and the master with limiter" width="1296" height="848" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="band alt" id="specs">
   <div class="in">
     <span class="kick">Inside the box</span>
     <h2>Specifications</h2>
     <div class="specs">
       <div><b>16</b><span>sounds per line</span></div>
-      <div><b>84</b><span>factory sequences</span></div>
-      <div><b>67</b><span>synth presets</span></div>
-      <div><b>53</b><span>scales</span></div>
-      <div><b>16</b><span>stereo outputs</span></div>
       <div><b>128</b><span>bars per line</span></div>
+      <div><b>50+</b><span>scales, from modes to maqams and ragas</span></div>
+      <div><b>8</b><span>line snapshots</span></div>
+      <div><b>8</b><span>macros per sound</span></div>
+      <div><b>16</b><span>stereo outputs</span></div>
     </div>
-    <p class="note" style="margin-top:16px">macOS 11 or later (Apple silicon and Intel) · Windows 10 or later (64-bit) · VST3, AU and standalone</p>
+    <dl class="req">
+      <div><dt>macOS</dt><dd>macOS 11 or later, Apple silicon and Intel. AU, VST3 and standalone.</dd></div>
+      <div><dt>Windows</dt><dd>Windows 10 or later, 64‑bit. VST3 and standalone.</dd></div>
+      <div><dt>Library</dt><dd>Factory presets, sequences and synth sounds included. Save your own as files, with their samples.</dd></div>
+      <div><dt>Interface</dt><dd>Resizable from 75 to 200 %, with built‑in help.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="band alt" id="pricing">
+<section class="band" id="pricing">
   <div class="in">
-    <span class="kick">Pricing</span>
+    <span class="kick">Trial and price</span>
     <h2>Try it on your own tracks first</h2>
     <div class="price">
       <div class="card main">
         <h3>HypnoGroove</h3>
         <div class="amt">Launch price soon</div>
-        <span class="note">One licence for your computers, free updates in version 1.</span>
+        <span class="note">Not on sale yet. Leave your email and you will know first.</span>
         <ul>
-          <li>VST3 and standalone for macOS and Windows, plus AU on macOS</li>
-          <li>84 sequences and 67 synth presets</li>
-          <li>Free trial before you buy</li>
+          <li>14‑day trial with every feature</li>
+          <li>One licence for up to 3 computers</li>
+          <li>macOS and Windows with the same licence</li>
+          <li>No internet needed once activated</li>
+          <li>Free updates in version 1</li>
         </ul>
         <form class="join" data-interest="HypnoGroove launch"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn hot" type="submit">Get notified at launch</button></form>
       </div>
       <div class="card">
-        <h3>Your account</h3>
-        <p class="note" style="margin-top:10px">Licences, downloads and updates will live in one place, with secure checkout and invoices handled for you.</p>
+        <h3>How the trial works</h3>
         <ul>
-          <li>Download the latest version</li>
-          <li>Manage your activations</li>
-          <li>Invoices for every order</li>
+          <li>It starts the first time you open the plugin window</li>
+          <li>Everything works for 14 days, saving included</li>
+          <li>Afterwards HypnoGroove goes silent, never in the middle of a session</li>
+          <li>Your projects and presets stay safe, and sound again with a licence</li>
         </ul>
-        <span class="note">Opens with the launch.</span>
+        <span class="note">Downloads open with the launch.</span>
       </div>
     </div>
   </div>
@@ -260,11 +343,15 @@ footer a:hover{color:var(--ink)}
     <span class="kick">Questions</span>
     <h2>FAQ</h2>
     <div class="faq">
-      <details><summary>Which DAWs does it work in?</summary><p>Any host that loads VST3 or AU instruments: Ableton Live, Logic Pro (AU), Cubase, Nuendo, Studio One, Bitwig, Reaper, FL Studio and more, on macOS and Windows. It also runs on its own as a standalone app. Pro Tools (AAX) is not supported yet.</p></details>
+      <details><summary>Which DAWs does it work in?</summary><p>HypnoGroove is a VST3 and AU instrument, so it is made for any host that loads one of those formats, including Logic Pro through AU. It also runs on its own as a standalone app. Pro Tools (AAX) is not supported. The trial is the best way to check it in your own setup.</p></details>
       <details><summary>Do I need samples or other plugins?</summary><p>No. The built‑in synth and its presets fill a whole line. If you have sample folders or instruments like Serum or Vital, HypnoGroove can use them too.</p></details>
-      <details><summary>Is it only for psytrance?</summary><p>It was born on psytrance dancefloors, and the factory sequences also cover techno, progressive, trance, IDM and downtempo. Any music built from interlocking lines fits.</p></details>
-      <details><summary>Can I record what it plays?</summary><p>Yes. Record its audio in your DAW, use the sixteen outputs to record every sound on its own track, or automate Random, New Line and the snapshots.</p></details>
-      <details><summary>Is there a Windows version?</summary><p>Yes. HypnoGroove comes as VST3 and standalone for Windows 10 or later (64-bit), and as VST3, AU and standalone for macOS.</p></details>
+      <details><summary>Is it only for psytrance?</summary><p>It was born on psytrance dancefloors, and the factory sequences also cover techno, progressive, trance, IDM and downtempo. Any track that needs a moving layer of sounds fits.</p></details>
+      <details><summary>Does it write whole tracks?</summary><p>No, and it is not meant to. It writes the layer that plays around your drums, bass and lead. You decide how busy it gets.</p></details>
+      <details><summary>Can I record what it plays?</summary><p>Yes. Record its audio in your DAW, or use the sixteen outputs to record every sound on its own track. It does not export MIDI files.</p></details>
+      <details><summary>What happens when the trial ends?</summary><p>The plugin opens, loads and saves as always, but makes no sound until you activate a licence. Nothing in your projects is lost.</p></details>
+      <details><summary>How many computers can I use?</summary><p>Three per licence. You can deactivate a computer from the plugin to free its place for another one.</p></details>
+      <details><summary>Do I need to be online?</summary><p>Only to activate. A studio computer without internet can be activated with a licence file made on another device.</p></details>
+      <details><summary>Is there a Windows version?</summary><p>Yes. HypnoGroove is built for Windows 10 or later (64‑bit) as VST3 and standalone, and for macOS as VST3, AU and standalone. One licence covers both.</p></details>
     </div>
   </div>
 </section>
@@ -280,10 +367,13 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="in">
     <span>© 2026 HypnoPlugins · made by <a href="/">Hypnoise</a></span>
     <span><a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a></span>
+    <span class="legal">VST is a trademark of Steinberg Media Technologies GmbH. Audio Units, Logic Pro and macOS are trademarks of Apple Inc. Other product names belong to their owners, who do not endorse HypnoPlugins.</span>
   </div>
 </footer>
 <script src="/plugins/join.js" defer></script>

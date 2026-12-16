@@ -4,7 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HypnoPlugins · Instruments made on the dancefloor</title>
-<meta name="description" content="HypnoPlugins: audio plugins by Hypnoise. HypnoGroove and what comes next, launch offers and bundles.">
+<meta name="description" content="HypnoPlugins makes audio plugins for music producers, designed by psychedelic trance artist Hypnoise. Meet HypnoGroove, an instrument for evolving lines on macOS and Windows.">
+<link rel="canonical" href="https://hypnoisesound.com/plugins/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HypnoPlugins">
+<meta property="og:title" content="HypnoPlugins · Instruments made on the dancefloor">
+<meta property="og:description" content="HypnoPlugins makes audio plugins for music producers, designed by psychedelic trance artist Hypnoise. Meet HypnoGroove, an instrument for evolving lines on macOS and Windows.">
+<meta property="og:url" content="https://hypnoisesound.com/plugins/">
+<meta property="og:image" content="https://hypnoisesound.com/plugins/img/og-hypnogroove.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HypnoGroove by HypnoPlugins: one line, many sounds">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c0c0e;--bg2:#141318;--panel:#19181d;--hi:#201f25;--line:#2b2a31;--ink:#e9e8ee;--mute:#9c99a6;--acc:#8a7fd0;--acc2:#6a5fa3;--lock:#d6a35c;--play:#2fc79c;--f:"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:max(5vw,16px)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -19,6 +33,8 @@ h2{font-size:clamp(30px,4vw,46px)}
 h3{font-size:21px;line-height:1.25}
 p{margin:0 0 1em;max-width:66ch}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 16px;border-radius:8px;background:var(--acc2);color:#fff;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 .band{padding:clamp(56px,8vw,112px) var(--gut)}
 .in{max-width:1240px;margin:0 auto}
 .lead{color:var(--mute);font-size:18px}
@@ -41,7 +57,7 @@ nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .back{color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
 .back:hover{color:var(--ink)}
-@media(max-width:900px){nav ul{display:none}.brand{margin-right:auto}}
+@media(max-width:900px){html{scroll-padding-top:124px}nav{flex-wrap:wrap;gap:4px 22px;padding-bottom:6px}.brand{margin-right:auto}nav ul{order:3;flex-basis:100%;margin:0;gap:14px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}nav ul::-webkit-scrollbar{display:none}nav li{flex:none}nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}}
 
 .hero{padding-bottom:0;background:radial-gradient(ellipse at 50% 0%,rgba(106,95,163,.28),transparent 62%)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:40px}
@@ -99,6 +115,7 @@ details p{color:var(--mute);margin:0 0 18px}
 .crumbs [aria-current]{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:30px var(--gut) calc(30px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.legal{flex-basis:100%;font-size:12.5px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -108,7 +125,7 @@ footer a:hover{color:var(--ink)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0c0b0f">
+<meta name="theme-color" content="#0c0c0e">
 <style>
 .hero2{background:radial-gradient(ellipse at 50% 0%,rgba(106,95,163,.30),transparent 62%);padding-top:clamp(28px,4vw,56px)}
 .hero2 h1 span{color:var(--acc)}
@@ -138,6 +155,7 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main">
   <a class="brand" href="/plugins/" aria-label="HypnoPlugins">
@@ -149,11 +167,12 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
     <li><a href="#offers">Offers &amp; bundles</a></li>
     <li><a href="#why">Why HypnoPlugins</a></li>
   </ul>
-  <a class="btn" href="#offers">Account</a>
+  <a class="btn" href="#offers">Get notified</a>
 </nav>
 <div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Hypnoise</a></li><li><span aria-current="page">HypnoPlugins</span></li></ol></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hypnoise", "item": "https://hypnoisesound.com/"}, {"@type": "ListItem", "position": 2, "name": "HypnoPlugins", "item": "https://hypnoisesound.com/plugins/"}]}</script>
 
+<main id="main">
 <header class="band hero2" id="top">
   <div class="in">
     <span class="kick">HypnoPlugins</span>
@@ -169,9 +188,9 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
     <h2>Pick your instrument</h2>
     <div class="prods">
       <a class="prod" href="/plugins/hypnogroove/">
-        <img src="img/line.jpg" alt="HypnoGroove line view" width="1440" height="900">
+        <img src="/plugins/img/line.webp" srcset="/plugins/img/line-760.webp 760w, /plugins/img/line.webp 1296w" sizes="(max-width:860px) 90vw, 760px" alt="HypnoGroove window with its line of notes, sound cards and controls" width="1296" height="848" fetchpriority="high">
         <div class="b">
-          <span class="tag">Instrument · VST3, AU, standalone · macOS &amp; Windows</span>
+          <span class="tag">Instrument · VST3, AU, standalone · macOS &amp; Windows · in development</span>
           <h3>HypnoGroove</h3>
           <p>One line, many sounds. Every note is one of sixteen sounds: a sample, the built‑in wavetable synth or any instrument you own. Hit Random and the line moves; lock what you love.</p>
           <span class="go">Discover HypnoGroove →</span>
@@ -190,7 +209,7 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
     <span class="kick">Offers &amp; bundles</span>
     <h2>Better together</h2>
     <div class="offers">
-      <div class="offer"><span class="tag">Launch</span><h3>Launch offer</h3><p>HypnoGroove opens with a launch price for the first producers, and a free trial so you can try it on your own tracks first.</p><form class="join" data-interest="HypnoGroove launch offer"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn hot" type="submit">Notify me</button></form></div>
+      <div class="offer"><span class="tag">Launch</span><h3>Launch offer</h3><p>HypnoGroove opens with a launch price for the first producers, and a 14‑day trial with every feature, so you can try it on your own tracks first.</p><form class="join" data-interest="HypnoGroove launch offer"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn hot" type="submit">Notify me</button></form></div>
       <div class="offer"><span class="tag">Bundles</span><h3>The full lab</h3><p>When the next instruments and sound packs arrive, they will come together in bundles for less than buying them one by one.</p><form class="join" data-interest="Bundles"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Tell me first</button></form></div>
       <div class="offer"><span class="tag">Account</span><h3>One place for everything</h3><p>Licences, downloads, updates and invoices in your account, with secure checkout. Opens with the launch.</p></div>
     </div>
@@ -202,18 +221,21 @@ a.prod:hover{border-color:var(--acc);transform:translateY(-2px)}
     <span class="kick">Why HypnoPlugins</span>
     <h2>Built by a producer, for producers</h2>
     <div class="why">
-      <div><h3>Tested on stage</h3><p>Every tool is used in Hypnoise productions before it reaches you.</p></div>
-      <div><h3>Try before you buy</h3><p>Free trials, so you hear it in your own tracks first.</p></div>
-      <div><h3>Free updates</h3><p>Every update of version 1 is included with your licence.</p></div>
-      <div><h3>Works in your DAW</h3><p>VST3 for macOS and Windows, AU for macOS, and a standalone app: Ableton Live, Logic, Cubase, Studio One, Bitwig, Reaper, FL Studio and more.</p></div>
+      <div><h3>Made from real tracks</h3><p>Designed by someone who writes and plays this music, around the problems that come up in the studio.</p></div>
+      <div><h3>Try before you buy</h3><p>14 days with everything on, so you hear it in your own tracks first.</p></div>
+      <div><h3>A fair licence</h3><p>Three computers, macOS and Windows, no internet needed once activated, and every update of version 1 included.</p></div>
+      <div><h3>Works in your DAW</h3><p>VST3 for macOS and Windows, AU for macOS, and a standalone app for playing without a DAW.</p></div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="in">
     <span>© 2026 HypnoPlugins · made by <a href="/">Hypnoise</a></span>
     <span><a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a></span>
+    <span class="legal">VST is a trademark of Steinberg Media Technologies GmbH. Audio Units, Logic Pro and macOS are trademarks of Apple Inc. Other product names belong to their owners, who do not endorse HypnoPlugins.</span>
   </div>
 </footer>
 <script src="/plugins/join.js" defer></script>
