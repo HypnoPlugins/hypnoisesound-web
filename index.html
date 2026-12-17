@@ -237,7 +237,10 @@ header .tone{position:absolute;inset:0;z-index:-2;background:radial-gradient(ell
 .pj .body{padding:0 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
 .pj .body p{color:var(--mute);font-size:16px}
 .pj .tracks{color:var(--ink);font-size:15px}
-.pj iframe{width:100%;height:300px;border:0;border-radius:12px;background:#100e14}
+.pj iframe{display:block;width:100%;height:300px;border:0;border-radius:12px;background:#100e14}
+.pj .sc{display:grid;place-content:center;justify-items:center;gap:14px;height:300px;border:1px solid var(--line);border-radius:12px;background:#100e14;padding:20px;text-align:center}
+.pj .sc svg{width:14px;height:14px;fill:currentColor}
+.pj .sc small{color:var(--mute);font-size:14px;max-width:34ch}
 .pj .ph2{display:grid;place-items:center;min-height:160px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px;padding:16px;text-align:center}
 .labelrow{display:flex;align-items:center;gap:18px;margin-top:22px;padding:20px 24px;border-radius:18px;background:linear-gradient(160deg,#1d1712,#14121a);border:1px solid var(--line)}
 .labelrow img{height:56px;width:auto}
@@ -311,6 +314,9 @@ footer .soc a{color:var(--mute);text-decoration:none;font-size:15px}
 footer .soc a:hover{color:var(--ink)}
 footer .lab{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
 footer .lab img{height:40px;width:auto;opacity:.8}
+footer .legal{display:flex;gap:18px;font-size:14px}
+footer .legal a{color:var(--mute);text-decoration:none}
+footer .legal a:hover{color:var(--ink)}
 .note{color:var(--mute);font-size:13px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bpm i,.hint i{animation:none}}
 </style>
@@ -502,6 +508,7 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <label class="wide"><span>Message <i class="opt">(optional)</i></span><textarea name="msg" rows="3"></textarea></label>
       <div class="wide frow"><button class="btn hot" type="submit">Send booking request</button><a class="btn" href="presskit/Hypnoise-Press-Kit-2026.pdf" target="_blank" rel="noopener">Press kit (PDF) ↓</a></div>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="wide fnote">Juan Fontoira Moyer uses these details to answer your request. To see, correct or delete them, or for more detail: <a href="/privacy/">privacy policy</a>.</p>
       <p class="wide fnote" id="fnote" role="status">Or write directly to <a href="mailto:hypnoisesound@gmail.com">hypnoisesound@gmail.com</a>.</p>
     </form>
   </div>
@@ -526,6 +533,7 @@ footer .lab img{height:40px;width:auto;opacity:.8}
       <a href="https://www.beatport.com/artist/hypnoise/184246">Beatport</a>
     </div>
     <div class="lab"><img src="img/maharetta.png" alt="Maharetta Records">© 2026 Hypnoise · HypnoPlugins</div>
+    <div class="legal"><a href="/privacy/">Privacy</a></div>
   </div>
 </footer>
 
@@ -563,7 +571,7 @@ const geo=(c,seed,n)=>{
   for(let i=0;i<n*2;i++){const a=i*Math.PI/n+seed;s+=`<line x1="100" y1="100" x2="${(100+Math.cos(a)*92).toFixed(1)}" y2="${(100+Math.sin(a)*92).toFixed(1)}" stroke="${k}" stroke-opacity=".25"/>`}
   return s+`<circle cx="100" cy="100" r="7" fill="${k}"/></svg>`;
 };
-const W3F='';// Web3Forms access key for hypnoisesound@gmail.com; empty = FormSubmit
+const BOOKING_URL='https://bookingnrjfkvzm-booking-form.functions.fnc.fr-par.scw.cloud';// our own function (HypnoGroove/Server/booking): one request, one email, nothing kept
 // Internal links: follow the target while images and sections above it load, so the jump never lands short
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const id=decodeURIComponent(a.getAttribute('href').slice(1)),el=id&&document.getElementById(id);if(!el)return;
   e.preventDefault();history.pushState(null,'','#'+id);const slow=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();let calm=0;
@@ -577,10 +585,11 @@ $('#bform').addEventListener('submit',async e=>{e.preventDefault();const form=e.
   const fields={name:g('name'),email:g('email'),city:g('place'),date:g('date')||'to be confirmed',projects:acts,message:g('msg')||'-'};
   const mail='mailto:hypnoisesound@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(Object.entries(fields).map(([k,v])=>k==='message'?'\n'+v:`${k[0].toUpperCase()+k.slice(1)}: ${v}`).join('\n'));
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
-  try{const r=W3F?await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F,subject:subj,from_name:'hypnoisesound.com',replyto:g('email'),...fields})})
-      :await fetch('https://formsubmit.co/ajax/hypnoisesound@gmail.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...fields,_subject:subj,_replyto:g('email'),_template:'table',_captcha:'false'})});
+  // text/plain: a simple request, so the browser does not ask permission first
+  try{if(!BOOKING_URL)throw new Error('no address');
+    const r=await fetch(BOOKING_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:g('name'),email:g('email'),place:g('place'),date:g('date'),acts:f.getAll('act'),message:g('msg')})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    if(!r.ok||!j.ok)throw new Error(j.error||r.status);
     const d=document.createElement('div');d.className='sent';d.setAttribute('role','status');
     d.innerHTML=`<div class="ok" aria-hidden="true">✓</div><b>Request sent</b><p>Thanks, ${g('name').replace(/[<>&"]/g,'')}. We will get back to you at ${g('email').replace(/[<>&"]/g,'')} very soon.</p>`;
     form.replaceWith(d);d.scrollIntoView({block:'center',behavior:'smooth'});
@@ -920,7 +929,8 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 let sx=null;lbi.addEventListener('pointerdown',e=>{sx=e.clientX});lbi.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)lshow(lk+(e.clientX<sx?1:-1));sx=null});
 gdraw();
 
-const sc=u=>'https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23ff5b3a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';
+// the player loads only when play is pressed: SoundCloud stores data in the visitor's browser
+const sc=u=>'https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23ff5b3a&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';
 const proj=[
   {n:"Delysid",t:"Full on psytrance · with Amplify",c:[255,91,58],k:7,
    p:"Juan's first project, started in 2000 with his friend Andrew Olavarrieta (Amplify): more than twenty-five years of full on together, with the albums Noize Infection (2007) and Alternate Structures (2008) on Noize Conspiracy Records. Back with a renewed vision: powerful, immersive full on with deep atmospheres, driving grooves and intricate sound design, and a return to the scene's main stages, Ozora included.",
@@ -943,10 +953,14 @@ const proj=[
    l:[["SoundCloud","https://soundcloud.com/chacrunamusic"]],
    e:"https://soundcloud.com/chacrunamusic"}
 ];
-$('#proj').innerHTML=proj.map((p,i)=>`<details class="pj" data-i="${i}"><summary>${geo(p.c,i,p.k).replace('<rect width="200" height="200" fill="#100e14"/>','')}<div><h3>${p.n}</h3><small>${p.t}</small></div><i aria-hidden="true">+</i></summary><div class="body"><div>${p.p?`<p>${p.p}</p>`:'<p>Music, story and links for this project are on the way.</p>'}${p.tr?`<p class="tracks">${p.tr}</p>`:''}<div class="row">${p.l.map(x=>`<a class="btn" href="${x[1]}">${x[0]} ↗</a>`).join('')}</div></div><div class="player">${p.e?'':`<div class="ph2">${p.ph||'Player coming soon'}</div>`}</div></div></details>`).join('');
+$('#proj').innerHTML=proj.map((p,i)=>`<details class="pj" data-i="${i}"><summary>${geo(p.c,i,p.k).replace('<rect width="200" height="200" fill="#100e14"/>','')}<div><h3>${p.n}</h3><small>${p.t}</small></div><i aria-hidden="true">+</i></summary><div class="body"><div>${p.p?`<p>${p.p}</p>`:'<p>Music, story and links for this project are on the way.</p>'}${p.tr?`<p class="tracks">${p.tr}</p>`:''}<div class="row">${p.l.map(x=>`<a class="btn" href="${x[1]}">${x[0]} ↗</a>`).join('')}</div></div><div class="pjp">${p.e?'':`<div class="ph2">${p.ph||'Player coming soon'}</div>`}</div></div></details>`).join('');
 document.querySelectorAll('.pj').forEach(d=>d.addEventListener('toggle',()=>{
-  const p=proj[+d.dataset.i],box=d.querySelector('.player');
-  if(d.open&&p.e&&!box.firstChild){const f=document.createElement('iframe');f.title=p.n+' on SoundCloud';f.loading='lazy';f.allow='autoplay';f.src=sc(p.e);box.appendChild(f)}
+  const p=proj[+d.dataset.i],box=d.querySelector('.pjp');
+  if(d.open&&p.e&&!box.firstChild){
+    box.innerHTML='<div class="sc"><button class="btn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play on SoundCloud</button><small>This loads the SoundCloud player, which stores data in your browser.</small></div>';
+    const b=box.querySelector('button');b.setAttribute('aria-label','Play '+p.n+' on SoundCloud');
+    b.onclick=()=>{const f=document.createElement('iframe');f.title=p.n+' on SoundCloud';f.allow='autoplay';f.src=sc(p.e);box.replaceChildren(f);f.focus()};
+  }
 }));
 document.querySelector('.pj').open=true;
 const nav=$('#nav'),menu=$('#menu');

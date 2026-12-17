@@ -13,7 +13,7 @@
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.querySelectorAll('form.join').forEach(form => {
     const interest = form.dataset.interest || 'HypnoPlugins news';
-    form.insertAdjacentHTML('beforeend', '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="jnote" role="status"></p>');
+    form.insertAdjacentHTML('beforeend', '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="jnote" role="status"></p><p class="jnote">Juan Fontoira Moyer uses your email to send you this news. To see, correct or delete your data, or for more detail: <a href="/privacy/">privacy policy</a>.</p>');
     form.querySelector('.jnote').textContent = form.dataset.note || 'Launches, offers and bundles. No spam, unsubscribe anytime.';
     form.addEventListener('submit', async e => {
       e.preventDefault();
