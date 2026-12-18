@@ -6,10 +6,22 @@
 <title>Hypnoise · Psychedelic trance producer &amp; DJ</title>
 <meta name="description" content="Hypnoise is the psychedelic trance project of Juan Fontoira: releases on Antu, Maharetta and Sacred Technology, festival sets worldwide, and HypnoPlugins, instruments made for psy production.">
 <meta name="claude:search" content="Website of a psychedelic trance artist: full-screen stage photo with a pulsing geometric ring animation, biography, album and track covers, spinning globe of festivals with clickable points, photo gallery with year filters and a lightbox, expandable side projects with players and a link to the plugin page. Dark night palette with vermilion and gold accents over a slow aurora glow, wide techno headings. Similar to an artist press kit or label site.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/h7-m.webp" type="image/webp" fetchpriority="high" media="(max-aspect-ratio: 3/4) and (max-height: 980px)">
+<link rel="preload" as="image" href="img/h7.webp" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio: 3/4) and (max-height: 980px)">
+<link rel="preload" as="font" href="/fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
 <style>
+/* Unbounded and Manrope (SIL Open Font License), served from this site: no wait for another server before the first paint */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#0c0b0f;--bg2:#14121a;--card:#1a1721;--ink:#f1ebe1;--mute:#a69e95;--line:rgba(241,235,225,.12);--acc:#ff5b3a;--gold:#f2c14e;--h:"Unbounded",system-ui,sans-serif;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:max(5vw,16px)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -17,11 +29,23 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;isolation:isolate}
 body{background:#0a090d}
 .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#0a090d}
-.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
-.aurora i:nth-child(1){background:radial-gradient(circle,rgba(255,91,58,.55),rgba(255,91,58,0) 65%);left:-16vmax;top:-18vmax;animation:au1 46s ease-in-out infinite alternate}
-.aurora i:nth-child(2){background:radial-gradient(circle,rgba(128,72,230,.6),rgba(128,72,230,0) 65%);right:-20vmax;top:5vmax;animation:au2 58s ease-in-out infinite alternate}
-.aurora i:nth-child(3){background:radial-gradient(circle,rgba(242,193,78,.32),rgba(242,193,78,0) 65%);left:22vmax;bottom:-30vmax;animation:au3 52s ease-in-out infinite alternate}
-.aurora i:nth-child(4){background:radial-gradient(circle,rgba(40,150,170,.32),rgba(40,150,170,0) 65%);left:-24vmax;bottom:-26vmax;animation:au4 64s ease-in-out infinite alternate}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.55;will-change:transform}
+.aurora i:nth-child(1){--c:255 91 58;--a:.55;left:-16vmax;top:-18vmax;animation:au1 46s ease-in-out infinite alternate}
+.aurora i:nth-child(2){--c:128 72 230;--a:.6;right:-20vmax;top:5vmax;animation:au2 58s ease-in-out infinite alternate}
+.aurora i:nth-child(3){--c:242 193 78;--a:.32;left:22vmax;bottom:-30vmax;animation:au3 52s ease-in-out infinite alternate}
+.aurora i:nth-child(4){--c:40 150 170;--a:.32;left:-24vmax;bottom:-26vmax;animation:au4 64s ease-in-out infinite alternate}
+/* the glow is the old blur(70px) of each gradient worked out in advance: no blur filter for the GPU to run on every frame */
+.aurora i::before{content:"";position:absolute}
+.aurora i::before{inset:-39.8vmax;background:radial-gradient(circle 70.3vmax,rgb(var(--c)/calc(var(--a)*0.347)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.327)) 7.03vmax,rgb(var(--c)/calc(var(--a)*0.271)) 14.05vmax,rgb(var(--c)/calc(var(--a)*0.199)) 21.08vmax,rgb(var(--c)/calc(var(--a)*0.128)) 28.10vmax,rgb(var(--c)/calc(var(--a)*0.072)) 35.13vmax,rgb(var(--c)/calc(var(--a)*0.035)) 42.15vmax,rgb(var(--c)/calc(var(--a)*0.015)) 49.18vmax,rgb(var(--c)/calc(var(--a)*0.005)) 56.20vmax,rgb(var(--c)/calc(var(--a)*0.002)) 63.23vmax,rgb(var(--c)/calc(var(--a)*0.000)) 70.25vmax)}
+@media(min-width:500px),(min-height:500px){.aurora i::before{inset:-29.9vmax;background:radial-gradient(circle 60.4vmax,rgb(var(--c)/calc(var(--a)*0.471)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.444)) 6.04vmax,rgb(var(--c)/calc(var(--a)*0.371)) 12.08vmax,rgb(var(--c)/calc(var(--a)*0.273)) 18.13vmax,rgb(var(--c)/calc(var(--a)*0.175)) 24.17vmax,rgb(var(--c)/calc(var(--a)*0.097)) 30.21vmax,rgb(var(--c)/calc(var(--a)*0.046)) 36.25vmax,rgb(var(--c)/calc(var(--a)*0.018)) 42.29vmax,rgb(var(--c)/calc(var(--a)*0.006)) 48.34vmax,rgb(var(--c)/calc(var(--a)*0.002)) 54.38vmax,rgb(var(--c)/calc(var(--a)*0.000)) 60.42vmax)}}
+@media(min-width:650px),(min-height:650px){.aurora i::before{inset:-23.2vmax;background:radial-gradient(circle 53.7vmax,rgb(var(--c)/calc(var(--a)*0.574)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.544)) 5.37vmax,rgb(var(--c)/calc(var(--a)*0.460)) 10.75vmax,rgb(var(--c)/calc(var(--a)*0.345)) 16.12vmax,rgb(var(--c)/calc(var(--a)*0.226)) 21.49vmax,rgb(var(--c)/calc(var(--a)*0.127)) 26.87vmax,rgb(var(--c)/calc(var(--a)*0.060)) 32.24vmax,rgb(var(--c)/calc(var(--a)*0.023)) 37.61vmax,rgb(var(--c)/calc(var(--a)*0.007)) 42.99vmax,rgb(var(--c)/calc(var(--a)*0.002)) 48.36vmax,rgb(var(--c)/calc(var(--a)*0.000)) 53.74vmax)}}
+@media(min-width:800px),(min-height:800px){.aurora i::before{inset:-18.9vmax;background:radial-gradient(circle 49.4vmax,rgb(var(--c)/calc(var(--a)*0.647)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.615)) 4.94vmax,rgb(var(--c)/calc(var(--a)*0.526)) 9.87vmax,rgb(var(--c)/calc(var(--a)*0.404)) 14.81vmax,rgb(var(--c)/calc(var(--a)*0.273)) 19.75vmax,rgb(var(--c)/calc(var(--a)*0.158)) 24.69vmax,rgb(var(--c)/calc(var(--a)*0.075)) 29.62vmax,rgb(var(--c)/calc(var(--a)*0.028)) 34.56vmax,rgb(var(--c)/calc(var(--a)*0.008)) 39.50vmax,rgb(var(--c)/calc(var(--a)*0.002)) 44.44vmax,rgb(var(--c)/calc(var(--a)*0.000)) 49.37vmax)}}
+@media(min-width:950px),(min-height:950px){.aurora i::before{inset:-15.8vmax;background:radial-gradient(circle 46.3vmax,rgb(var(--c)/calc(var(--a)*0.699)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.665)) 4.63vmax,rgb(var(--c)/calc(var(--a)*0.575)) 9.26vmax,rgb(var(--c)/calc(var(--a)*0.450)) 13.89vmax,rgb(var(--c)/calc(var(--a)*0.314)) 18.52vmax,rgb(var(--c)/calc(var(--a)*0.188)) 23.15vmax,rgb(var(--c)/calc(var(--a)*0.092)) 27.78vmax,rgb(var(--c)/calc(var(--a)*0.035)) 32.41vmax,rgb(var(--c)/calc(var(--a)*0.010)) 37.04vmax,rgb(var(--c)/calc(var(--a)*0.002)) 41.67vmax,rgb(var(--c)/calc(var(--a)*0.000)) 46.30vmax)}}
+@media(min-width:1100px),(min-height:1100px){.aurora i::before{inset:-13.2vmax;background:radial-gradient(circle 43.7vmax,rgb(var(--c)/calc(var(--a)*0.743)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.708)) 4.37vmax,rgb(var(--c)/calc(var(--a)*0.616)) 8.74vmax,rgb(var(--c)/calc(var(--a)*0.491)) 13.11vmax,rgb(var(--c)/calc(var(--a)*0.354)) 17.49vmax,rgb(var(--c)/calc(var(--a)*0.221)) 21.86vmax,rgb(var(--c)/calc(var(--a)*0.112)) 26.23vmax,rgb(var(--c)/calc(var(--a)*0.043)) 30.60vmax,rgb(var(--c)/calc(var(--a)*0.011)) 34.97vmax,rgb(var(--c)/calc(var(--a)*0.002)) 39.34vmax,rgb(var(--c)/calc(var(--a)*0.000)) 43.72vmax)}}
+@media(min-width:1300px),(min-height:1300px){.aurora i::before{inset:-10.8vmax;background:radial-gradient(circle 41.3vmax,rgb(var(--c)/calc(var(--a)*0.783)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.747)) 4.13vmax,rgb(var(--c)/calc(var(--a)*0.652)) 8.26vmax,rgb(var(--c)/calc(var(--a)*0.529)) 12.40vmax,rgb(var(--c)/calc(var(--a)*0.394)) 16.53vmax,rgb(var(--c)/calc(var(--a)*0.259)) 20.66vmax,rgb(var(--c)/calc(var(--a)*0.139)) 24.79vmax,rgb(var(--c)/calc(var(--a)*0.055)) 28.92vmax,rgb(var(--c)/calc(var(--a)*0.014)) 33.05vmax,rgb(var(--c)/calc(var(--a)*0.002)) 37.19vmax,rgb(var(--c)/calc(var(--a)*0.000)) 41.32vmax)}}
+@media(min-width:1550px),(min-height:1550px){.aurora i::before{inset:-8.7vmax;background:radial-gradient(circle 39.2vmax,rgb(var(--c)/calc(var(--a)*0.818)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.779)) 3.92vmax,rgb(var(--c)/calc(var(--a)*0.683)) 7.85vmax,rgb(var(--c)/calc(var(--a)*0.560)) 11.77vmax,rgb(var(--c)/calc(var(--a)*0.430)) 15.70vmax,rgb(var(--c)/calc(var(--a)*0.297)) 19.62vmax,rgb(var(--c)/calc(var(--a)*0.170)) 23.55vmax,rgb(var(--c)/calc(var(--a)*0.071)) 27.47vmax,rgb(var(--c)/calc(var(--a)*0.018)) 31.40vmax,rgb(var(--c)/calc(var(--a)*0.003)) 35.32vmax,rgb(var(--c)/calc(var(--a)*0.000)) 39.24vmax)}}
+@media(min-width:1850px),(min-height:1850px){.aurora i::before{inset:-6.8vmax;background:radial-gradient(circle 37.3vmax,rgb(var(--c)/calc(var(--a)*0.851)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.809)) 3.73vmax,rgb(var(--c)/calc(var(--a)*0.709)) 7.46vmax,rgb(var(--c)/calc(var(--a)*0.589)) 11.20vmax,rgb(var(--c)/calc(var(--a)*0.462)) 14.93vmax,rgb(var(--c)/calc(var(--a)*0.334)) 18.66vmax,rgb(var(--c)/calc(var(--a)*0.207)) 22.39vmax,rgb(var(--c)/calc(var(--a)*0.094)) 26.12vmax,rgb(var(--c)/calc(var(--a)*0.025)) 29.86vmax,rgb(var(--c)/calc(var(--a)*0.003)) 33.59vmax,rgb(var(--c)/calc(var(--a)*0.000)) 37.32vmax)}}
+@media(min-width:2300px),(min-height:2300px){.aurora i::before{inset:-5.0vmax;background:radial-gradient(circle 35.5vmax,rgb(var(--c)/calc(var(--a)*0.881)) 0.00vmax,rgb(var(--c)/calc(var(--a)*0.834)) 3.55vmax,rgb(var(--c)/calc(var(--a)*0.732)) 7.11vmax,rgb(var(--c)/calc(var(--a)*0.614)) 10.66vmax,rgb(var(--c)/calc(var(--a)*0.492)) 14.22vmax,rgb(var(--c)/calc(var(--a)*0.369)) 17.77vmax,rgb(var(--c)/calc(var(--a)*0.246)) 21.33vmax,rgb(var(--c)/calc(var(--a)*0.126)) 24.88vmax,rgb(var(--c)/calc(var(--a)*0.037)) 28.43vmax,rgb(var(--c)/calc(var(--a)*0.004)) 31.99vmax,rgb(var(--c)/calc(var(--a)*0.000)) 35.54vmax)}}
 @keyframes au1{to{transform:translate(28vw,22vh) scale(1.25)}}
 @keyframes au2{to{transform:translate(-30vw,30vh) scale(.85)}}
 @keyframes au3{to{transform:translate(26vw,-34vh) scale(1.2)}}
@@ -30,6 +54,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24.249' viewBox='0 0 14 24.249'%3E%3Cg fill='none' stroke='%23fff' stroke-width='.6'%3E%3Ccircle cx='-21.000' cy='-12.124' r='14'/%3E%3Ccircle cx='-7.000' cy='-12.124' r='14'/%3E%3Ccircle cx='7.000' cy='-12.124' r='14'/%3E%3Ccircle cx='21.000' cy='-12.124' r='14'/%3E%3Ccircle cx='35.000' cy='-12.124' r='14'/%3E%3Ccircle cx='-28.000' cy='0.000' r='14'/%3E%3Ccircle cx='-14.000' cy='0.000' r='14'/%3E%3Ccircle cx='0.000' cy='0.000' r='14'/%3E%3Ccircle cx='14.000' cy='0.000' r='14'/%3E%3Ccircle cx='28.000' cy='0.000' r='14'/%3E%3Ccircle cx='-21.000' cy='12.124' r='14'/%3E%3Ccircle cx='-7.000' cy='12.124' r='14'/%3E%3Ccircle cx='7.000' cy='12.124' r='14'/%3E%3Ccircle cx='21.000' cy='12.124' r='14'/%3E%3Ccircle cx='35.000' cy='12.124' r='14'/%3E%3Ccircle cx='-28.000' cy='24.249' r='14'/%3E%3Ccircle cx='-14.000' cy='24.249' r='14'/%3E%3Ccircle cx='0.000' cy='24.249' r='14'/%3E%3Ccircle cx='14.000' cy='24.249' r='14'/%3E%3Ccircle cx='28.000' cy='24.249' r='14'/%3E%3C/g%3E%3C/svg%3E");background-size:14px 24.249px;opacity:.045;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 30%,rgba(0,0,0,.45) 100%);mask:radial-gradient(ellipse at 50% 40%,#000 30%,rgba(0,0,0,.45) 100%)}
 @media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
 img{display:block;max-width:100%}
+picture{display:contents}picture source{display:none}
 a{color:inherit}
 h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(32px,4.6vw,52px)}
@@ -331,7 +356,7 @@ footer .legal a:hover{color:var(--ink)}
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <nav id="nav" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Hypnoise, home"><img src="img/letters.png" alt="Hypnoise"></a>
+  <a class="logo" href="#top" aria-label="Hypnoise, home"><picture><source srcset="img/letters.webp" type="image/webp"><img src="img/letters.png" alt="Hypnoise" width="900" height="238"></picture></a>
   <ul id="links">
     <li><a href="#about">About</a></li>
     <li><a href="#music">Music</a></li>
@@ -346,13 +371,13 @@ footer .legal a:hover{color:var(--ink)}
 </nav>
 
 <header id="top">
-  <img class="ph" src="img/h7.jpg" alt="Hypnoise playing to a festival crowd under a carved stage canopy">
+  <picture><source srcset="img/h7-m.webp" type="image/webp" media="(max-aspect-ratio: 3/4) and (max-height: 980px)"><source srcset="img/h7.webp" type="image/webp"><img class="ph" src="img/h7.jpg" alt="Hypnoise playing to a festival crowd under a carved stage canopy" fetchpriority="high"></picture>
   <div class="tone"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <img class="mark" src="img/symbol.png" alt="">
+  <picture><source srcset="img/symbol.webp" type="image/webp"><img class="mark" src="img/symbol.png" alt=""></picture>
   <div class="hero-in">
     <div>
-      <h1><img src="img/letters.png" alt="Hypnoise"></h1>
+      <h1><picture><source srcset="img/letters.webp" type="image/webp"><img src="img/letters.png" alt="Hypnoise" width="900" height="238"></picture></h1>
       <p class="sub">Producing psytrance since 1999. Higher‑dimensional full on, and the sound designer behind HypnoPlugins.</p>
       <div class="row">
         <a class="btn hot" href="https://soundcloud.com/hypnoisesound">Listen on SoundCloud</a>
@@ -371,7 +396,7 @@ footer .legal a:hover{color:var(--ink)}
 
 <section class="band" id="about">
   <div class="in about">
-    <img src="img/h9.jpg" alt="Portrait of Hypnoise in black and white" loading="lazy">
+    <picture><source srcset="img/h9.webp" type="image/webp"><img src="img/h9.jpg" alt="Portrait of Hypnoise in black and white" loading="lazy" decoding="async"></picture>
     <div>
       <span class="kick">Biography</span>
       <h2>Riding the wave of the psychedelic dancefloor</h2>
@@ -396,7 +421,7 @@ footer .legal a:hover{color:var(--ink)}
       <div><span class="kick">Discography</span><h2>Music</h2></div>
     </div>
     <div class="feature">
-      <a href="https://maharettarecords.bandcamp.com/album/hypnoise-re-coded"><img src="img/cov/bp-hypnoise-recoded-big.jpg" alt="Cover of Hypnoise Re:coded"></a>
+      <a href="https://maharettarecords.bandcamp.com/album/hypnoise-re-coded"><picture><source srcset="img/cov/bp-hypnoise-recoded-big.webp" type="image/webp"><img src="img/cov/bp-hypnoise-recoded-big.jpg" alt="Cover of Hypnoise Re:coded" loading="lazy" decoding="async"></picture></a>
       <div>
         <span class="tag">New remix album · Maharetta Records · November 2026</span>
         <h3>Hypnoise Re:coded</h3>
@@ -445,7 +470,7 @@ footer .legal a:hover{color:var(--ink)}
     <h2 style="margin-bottom:28px">On stage</h2>
     <div class="live">
       <div class="reel">
-        <video id="reel" src="img/live/live.mp4" poster="img/live/live.jpg" muted loop playsinline preload="none" aria-label="Montage of Hypnoise live, 2018 to 2026"></video>
+        <video id="reel" src="img/live/live.mp4" data-poster="img/live/live.jpg" muted loop playsinline preload="none" aria-label="Montage of Hypnoise live, 2018 to 2026"></video>
         <button id="reelsnd" type="button" aria-pressed="false">Sound on</button>
         <div class="cap"><span id="reelcap">Flow Festival · Vienna<small>2018</small></span></div>
       </div>
@@ -477,13 +502,13 @@ footer .legal a:hover{color:var(--ink)}
     <span class="kick">Beyond Hypnoise</span>
     <h2>Side projects</h2>
     <div class="proj" id="proj"></div>
-    <div class="labelrow"><img src="img/maharetta.png" alt="Maharetta Records"><p><b>Maharetta Records.</b> The label Hypnoise opened in 2010 and co‑directs with Amplify: full on and progressive psytrance from around the globe. <a href="https://maharettarecords.com">maharettarecords.com ↗</a></p></div>
+    <div class="labelrow"><picture><source srcset="img/maharetta.webp" type="image/webp"><img src="img/maharetta.png" alt="Maharetta Records" width="230" height="300" loading="lazy" decoding="async"></picture><p><b>Maharetta Records.</b> The label Hypnoise opened in 2010 and co‑directs with Amplify: full on and progressive psytrance from around the globe. <a href="https://maharettarecords.com">maharettarecords.com ↗</a></p></div>
   </div>
 </section>
 
 <section class="band plug" id="plugins">
   <div class="in prod">
-    <a class="shot" href="/plugins/hypnogroove/"><img src="plugins/img/line.jpg" alt="HypnoGroove plugin window" loading="lazy"></a>
+    <a class="shot" href="/plugins/hypnogroove/"><picture><source srcset="plugins/img/line-760.webp 760w, plugins/img/line.webp 1296w" sizes="(max-width:860px) 90vw, 720px" type="image/webp"><img src="plugins/img/line.jpg" alt="HypnoGroove plugin window" loading="lazy" decoding="async"></picture></a>
     <div>
       <span class="kick">HypnoPlugins</span>
       <h2>Tools made on the dancefloor</h2>
@@ -494,7 +519,7 @@ footer .legal a:hover{color:var(--ink)}
 </section>
 
 <section class="band book" id="booking">
-  <img src="img/h4.jpg" alt="" loading="lazy">
+  <picture><source srcset="img/h4.webp" type="image/webp"><img src="img/h4.jpg" alt="" loading="lazy" decoding="async"></picture>
   <div class="in">
     <span class="kick">Booking</span>
     <h2>Bring Hypnoise to your stage</h2>
@@ -532,7 +557,7 @@ footer .legal a:hover{color:var(--ink)}
       <a href="https://www.youtube.com/c/hypnoisepsytrance">YouTube</a>
       <a href="https://www.beatport.com/artist/hypnoise/184246">Beatport</a>
     </div>
-    <div class="lab"><img src="img/maharetta.png" alt="Maharetta Records">© 2026 Hypnoise · HypnoPlugins</div>
+    <div class="lab"><picture><source srcset="img/maharetta.webp" type="image/webp"><img src="img/maharetta.png" alt="Maharetta Records" width="230" height="300" loading="lazy" decoding="async"></picture>© 2026 Hypnoise · HypnoPlugins</div>
     <div class="legal"><a href="/privacy/">Privacy</a></div>
   </div>
 </footer>
@@ -1000,18 +1025,26 @@ const draw=t=>{
     cx.fillStyle=`rgba(255,91,58,${.25+.6*(1-ph)})`;
     cx.beginPath();cx.arc(x1+Math.cos(a+.6)*R*.25,y1+Math.sin(a+.6)*R*.25,2.2,0,Math.PI*2);cx.fill();
   }
-  if(!still)requestAnimationFrame(draw);
+  if(!still&&heroOn)requestAnimationFrame(draw);else heroIdle=true;
 };
+let heroOn=true,heroIdle=false;
+new IntersectionObserver(es=>{heroOn=es[es.length-1].isIntersecting;if(heroOn&&heroIdle&&!still){heroIdle=false;requestAnimationFrame(draw)}}).observe(cv);
 requestAnimationFrame(draw);
 
-// globe of festivals (d3 + topojson, loaded below)
+// globe of festivals (d3 + topojson, loaded below when the globe comes near)
 window.hgFest=fest;
 }
 </script>
-<script src="js/d3.min.js"></script>
-<script src="js/topojson-client.min.js"></script>
 <script>
 {
+// d3 and topojson are only needed for the globe: they load when it comes near, not with the first screen
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let started=null;
+const start=()=>started||(started=Promise.all([load('js/d3.min.js'),load('js/topojson-client.min.js')]).then(globe));
+window.hgOpen=i=>start().then(()=>window.hgOpen(i));
+document.querySelectorAll('#fest button').forEach(b=>b.onclick=()=>start().then(()=>b.onclick()));
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();start()}},{rootMargin:'1200px 0px'}).observe(document.getElementById('globe'));
+function globe(){
 const fest=window.hgFest,box=document.getElementById('globe'),cv=document.getElementById('gcv'),g=cv.getContext('2d');
 const card=document.getElementById('gcard'),body=document.getElementById('gbody');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1052,8 +1085,10 @@ const frame=t=>{
     g.beginPath();g.arc(x,y,on?7:5,0,Math.PI*2);g.fillStyle=on?'#f2c14e':'#ff5b3a';g.fill();
     if(on){g.font='600 14px Manrope, sans-serif';const w=g.measureText(f.n).width,lx=x+w+30>size?x-w-14:x+12;g.fillStyle='rgba(12,11,15,.8)';g.fillRect(lx-6,y-12,w+12,22);g.fillStyle='#f1ebe1';g.fillText(f.n,lx,y+4)}
   });
-  requestAnimationFrame(frame);
+  if(gOn)requestAnimationFrame(frame);else gIdle=true;
 };
+let gOn=true,gIdle=false;
+new IntersectionObserver(es=>{gOn=es[es.length-1].isIntersecting;if(gOn&&gIdle){gIdle=false;requestAnimationFrame(frame)}}).observe(cv);
 requestAnimationFrame(frame);
 const zoomTo=(nz,dur=350)=>{nz=Math.max(1,Math.min(12,nz));if(still||!dur){z=nz;return}const z0=z,t0=performance.now();zanim=t0;const st=n=>{if(zanim!==t0)return;const k=Math.min(1,(n-t0)/dur);z=z0*Math.pow(nz/z0,d3.easeCubicOut(k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 document.getElementById('zin').onclick=()=>{spin=false;zoomTo(z*1.8)};
@@ -1091,6 +1126,7 @@ cv.addEventListener('pointerup',e=>{
   if(best>=0)open(best);else if(sel>=0)close();
 });
 }
+}
 </script>
 <script>
 {
@@ -1100,6 +1136,8 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 let last=-1;
 v.addEventListener('timeupdate',()=>{let k=0;for(let i=0;i<ch.length;i++)if(v.currentTime>=ch[i][0])k=i;if(k!==last){last=k;cap.innerHTML=esc(ch[k][1])+'<small>'+ch[k][2]+'</small>'}});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the poster loads when the video comes near, not with the first screen
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){v.poster=v.dataset.poster;o.disconnect()}},{rootMargin:'1200px 0px'}).observe(v);
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!still||!v.muted){v.preload='auto';v.play().catch(()=>{})}}else v.pause()}),{threshold:.35}).observe(v);
 snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off';snd.setAttribute('aria-pressed',String(!v.muted));if(!v.muted)v.play().catch(()=>{})};
 // The first set is the featured one: it stays first, new channel uploads go right after it
@@ -1113,7 +1151,7 @@ const shield=(on,end)=>{let c=pl.querySelector('.shield');if(!on){if(c)c.remove(
 const pick=(k,play)=>{const s=sets[k];cur=k;pt.textContent=s[1];pm.textContent=s[2];
   if(yt){yt.destroy();yt=null}
   box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
-  if(!play){pl.innerHTML=`<img src="img/live/yt-${s[0]}.jpg" alt=""><button type="button" aria-label="Play ${esc(s[1])}"></button>`;pl.querySelector('button').onclick=()=>pick(k,true);return}
+  if(!play){pl.innerHTML=`<img src="img/live/yt-${s[0]}.jpg" alt="" loading="lazy" decoding="async"><button type="button" aria-label="Play ${esc(s[1])}"></button>`;pl.querySelector('button').onclick=()=>pick(k,true);return}
   v.pause();pl.innerHTML='<div id="ytp"></div>';
   api().then(()=>{if(cur!==k)return;yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:s[0],playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
     events:{onStateChange:e=>{if(e.data===1)shield(false);else if(e.data===2)shield(true,false);else if(e.data===0)shield(true,true)}}})})};

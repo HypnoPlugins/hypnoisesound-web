@@ -5,18 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Welcome · Hypnoise</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" href="/fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0c0b0f">
 <style>
+/* Unbounded and Manrope (SIL Open Font License), served from this site: no wait for another server before the first paint */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#0c0b0f;--ink:#f1ebe1;--mute:#a69e95;--line:rgba(241,235,225,.12);--acc:#ff5b3a;--gold:#f2c14e;--h:"Unbounded",system-ui,sans-serif;--f:"Manrope",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:40px max(5vw,16px);background:#0a090d;color:var(--ink);font:16.5px/1.65 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,13,.8),rgba(10,9,13,.94)),url(/img/h4.jpg) center/cover}
+.bg{background-image:linear-gradient(180deg,rgba(10,9,13,.8),rgba(10,9,13,.94)),image-set(url(/img/h4.webp) type("image/webp"),url(/img/h4.jpg) type("image/jpeg"))}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(255,91,58,.28),transparent 50%),radial-gradient(circle at 90% 30%,rgba(128,72,230,.3),transparent 55%)}
 main{max-width:640px;text-align:center}
 .logo{width:min(320px,70vw);margin:0 auto 34px;display:block}
@@ -29,12 +40,13 @@ p{color:var(--mute);font-size:18px;margin:0 auto 30px;max-width:52ch}
 .btn.hot{background:var(--acc);border-color:var(--acc);color:#fff}
 small{display:block;margin-top:40px;color:var(--mute);font-size:13px}
 small a{color:inherit}
+picture{display:contents}picture source{display:none}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <main>
-  <a href="/"><img class="logo" src="/img/letters.png" alt="Hypnoise"></a>
+  <a href="/"><picture><source srcset="/img/letters.webp" type="image/webp"><img class="logo" src="/img/letters.png" alt="Hypnoise"></picture></a>
   <div class="ok" aria-hidden="true">✓</div>
   <h1>You're in. Welcome to the tribe.</h1>
   <p>Your subscription is confirmed. You'll be the first to hear about new releases, gig dates and HypnoPlugins launches and offers. Meanwhile, press play:</p>
